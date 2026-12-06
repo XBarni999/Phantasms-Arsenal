@@ -15,7 +15,7 @@ namespace PhantasmsArsenal.ITGT
         {
             if (Time.realtimeSinceStartup < next) return;
             next = Time.realtimeSinceStartup + 10;
-            if (!CircuitBreaker.Plugin.InMission) ExportHardpoints();
+            ExportHardpoints();
             var weapons = Resources.FindObjectsOfTypeAll<WeaponInfo>().Where(w => w)
                 .OrderBy(w => w.weaponName).ThenBy(w => w.name).ToArray();
             if (weapons.Length < 10) return;

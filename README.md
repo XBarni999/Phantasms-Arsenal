@@ -19,7 +19,7 @@ One DLL containing four editable Blueprinter weapon packs and an **I-TGT GPS tar
 
 Use the conventional aircraft missile against ships. It is an air-launched cruise missile with a configured maximum launch range of 200 km; practical reach depends on the launch conditions. The nuclear aircraft variant replaces the conventional warhead with a 1.5-kiloton nuclear warhead for concentrated targets. Both aircraft variants share the same exterior.
 
-The TEL variant is launched from a ground vehicle and uses a detachable booster before cruise flight. Its configured engagement range is 108 km. The TEL runtime keeps its automatic target selection focused on ships. The ground launcher and aircraft variants are separate loadout options.
+The TEL variant is launched from a ground vehicle and uses a detachable booster before cruise flight. Its configured engagement range is 108 km. The TEL runtime keeps its automatic target selection focused on ships. The ground launcher and aircraft variants are separate loadout options. Conventional R-460 rounds cost $1.2 million each on both launch platforms.
 
 ### HSM-290 Killjoy — heavy ballistic strike
 
@@ -43,7 +43,7 @@ Killjoy is a heavy air-launched aeroballistic missile for long-range surface str
 
 ### Apex — expendable attack drones
 
-Apex-6 is a low-altitude jet attack drone with a 38 kg shaped-charge/HE warhead. Apex-8 is the faster air-launched variant with a 68 kg shaped-charge/HE warhead. Select a surface target before launch; these are expendable attack weapons rather than reusable aircraft under player control.
+Apex-6 is a low-altitude jet attack drone with a 38 kg shaped-charge/HE warhead. Apex-8 carries a 68 kg shaped-charge/HE warhead and has a flight-speed limit of 890 km/h in Arsenal. Apex-6 costs $300,000 per drone and Apex-8 costs $550,000. Select a surface target before launch; these are expendable attack weapons rather than reusable aircraft under player control.
 
 Cargo pallets carry eight Apex-6 or four Apex-8 drones. After a ramp drop, they wait seven seconds for separation, then launch their drones at 0.8-second intervals. Pallets require the corresponding compatible cargo mount; aircraft rails and the TEL use their own mounting operations.
 
@@ -87,7 +87,7 @@ The flight HUD marks the selected GPS point with a diamond, central point, dista
 
 GPS-guided weapons with a native submunition dispenser require a real exposed enemy surface unit near the designated point before dispensing. GPS flight alone does not fabricate a target. The GPS adapter uses the native networked dispenser damage/deployment path after observing that unit, allowing the native submunition target selection to continue. Empty coordinates cannot satisfy this target requirement. Locust and Lawn Chair remain unguided CCIP mine dispensers.
 
-The plugin exports a snapshot of loaded weapon definitions and GPS eligibility to `BepInEx/config/Phantasms-Arsenal-GPS-weapons.csv`, updating it as additional definitions load. Eligibility is based on the actual prefab seeker, not the weapon's displayed name. This is adapter compatibility, not proof of a successful flight for every weapon. See the [installed weapon table](docs/GPS-WEAPONS.md) and [CSV](docs/GPS-WEAPONS.csv).
+Enable `Diagnostics / ExportWeaponInventory` in the Arsenal config to export loaded weapons and GPS eligibility to `BepInEx/config/Phantasms-Arsenal-GPS-weapons.csv` and aircraft stations to `Phantasms-Arsenal-hardpoints.csv`. The exporter refreshes both files outside missions. Eligibility is based on the actual prefab seeker, not the weapon's displayed name. This is adapter compatibility, not proof of a successful flight for every weapon. See the [installed weapon table](docs/GPS-WEAPONS.md) and [CSV](docs/GPS-WEAPONS.csv).
 
 Unguided bombs/dispensers, high-drag submunitions, radar/IR lock weapons and laser-only missiles cannot be assigned. GPS release currently requires **single player or the multiplayer host**; remote clients retain native targeting. Marks and assignments reset when changing aircraft or entering another mission. The flight UI reports unsupported selections.
 

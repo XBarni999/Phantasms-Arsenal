@@ -24,6 +24,7 @@ namespace PhantasmsArsenal.ITGT
         readonly TopographicMap topography = new TopographicMap();
         ConfigEntry<KeyCode> toggle;
         ConfigEntry<bool> replaceMap;
+        ConfigEntry<bool> exportInventory;
         ConfigEntry<float> windowWidth, windowHeight;
         Harmony harmony;
         Aircraft lastAircraft;
@@ -45,9 +46,9 @@ namespace PhantasmsArsenal.ITGT
         {
             get
             {
-                if (!instance || !Aircraft) return false;
+                if (!instance || !instance.visible || !Aircraft) return false;
                 var mouse = new Vector2(Input.mousePosition.x, Screen.height - Input.mousePosition.y);
-                return instance.visible && (instance.window.Contains(mouse) || instance.resizing);
+                return instance.window.Contains(mouse) || instance.resizing;
             }
         }
         internal static void Trace(string value) => Log.LogInfo(value);
@@ -100,6 +101,8 @@ namespace PhantasmsArsenal.ITGT
             var config = GetComponent<ArsenalPlugin>().Config;
             toggle = config.Bind("I-TGT", "ToggleKey", KeyCode.F6, "Open or close the GPS targeting MFD.");
             armKey = config.Bind("I-TGT", "ArmKey", KeyCode.F7, "Arm or disarm GPS targeting without opening the MFD.");
+            exportInventory = config.Bind("Diagnostics", "ExportWeaponInventory", false,
+                "Refresh the weapon and hardpoint CSVs while outside a mission.");
             replaceMap = config.Bind("I-TGT", "TopographicGameMap", false, "Use the generated relief and 100 m contours on the native map too.");
             windowWidth = config.Bind("I-TGT", "WindowWidth", 620f, new ConfigDescription("MFD width in pixels.", new AcceptableValueRange<float>(480, 1200)));
             windowHeight = config.Bind("I-TGT", "WindowHeight", 640f, new ConfigDescription("MFD height in pixels.", new AcceptableValueRange<float>(540, 1200)));
@@ -111,7 +114,7 @@ namespace PhantasmsArsenal.ITGT
         }
         static bool CameraAxis(string __0, ref float __result)
         {
-            if (!PointerOverDisplay || (__0 != "Zoom View" && __0 != "Pan View" && __0 != "Tilt View")) return true;
+            if ((__0 != "Zoom View" && __0 != "Pan View" && __0 != "Tilt View") || !PointerOverDisplay) return true;
             __result = 0; return false;
         }
         static void SettingsOpened(SettingsMenu __instance) { __instance.gameObject.AddComponent<GPSSettingsPanel>(); }
@@ -140,7 +143,7 @@ namespace PhantasmsArsenal.ITGT
         }
         void Update()
         {
-            WeaponInventory.Update();
+            if (exportInventory.Value && !CircuitBreaker.Plugin.InMission) WeaponInventory.Update();
             var aircraft = Aircraft;
             if (aircraft != lastAircraft || missionOrigin != Datum.origin)
             {
@@ -195,7 +198,7 @@ namespace PhantasmsArsenal.ITGT
                 }
                 GUI.backgroundColor = new Color(.18f, .21f, .19f);
                 if (!Aircraft || Aircraft.disabled) return;
-                DrawFlightCue();
+                if (Event.current.type == EventType.Repaint) DrawFlightCue();
                 if (!visible) return;
                 window.width = Mathf.Clamp(window.width, 480, Mathf.Max(480, Screen.width - 16));
                 window.height = Mathf.Clamp(window.height, 540, Mathf.Max(540, Screen.height - 16));

@@ -47,7 +47,7 @@ MonoBehaviour:
   armorTierEffectiveness: 8
   airburstHeight: 0
   visibilityWhenFired: 0
-  costPerRound: 3
+  costPerRound: 1.2
   massPerRound: 950
   useWeaponDoors: 1
   boresight: 0

@@ -38,7 +38,7 @@ MonoBehaviour:
     warhead. Selected surface target required.
   fireInterval: 1.25
   muzzleVelocity: 0
-  maxSpeed: 291.6667
+  maxSpeed: 247.22223
   dragCoef: 0.3
   gravMult: 1
   pierceDamage: 350
@@ -47,7 +47,7 @@ MonoBehaviour:
   armorTierEffectiveness: 9
   airburstHeight: 0
   visibilityWhenFired: 0
-  costPerRound: 1
+  costPerRound: 0.55
   massPerRound: 260
   useWeaponDoors: 1
   boresight: 0

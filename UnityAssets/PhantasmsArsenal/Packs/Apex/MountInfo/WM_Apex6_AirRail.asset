@@ -15,7 +15,7 @@ MonoBehaviour:
   prefab: {fileID: 1709254077376921, guid: 7ef0570c36a841d69b1196a5293409e8, type: 3}
   jsonKey: Apex6_AirRail
   info: {fileID: 11400000, guid: d1ce118cd280428f83acf92892f8658d, type: 2}
-  mountName: Apex-6 Single Rail
+  mountName: Apex-8 Single Rail
   ammo: 1
   turret: 0
   missileBay: 1

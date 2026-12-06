@@ -5,7 +5,7 @@ namespace CircuitBreaker
 {
     public sealed class LocustDispenser : MonoBehaviour
     {
-        Missile missile; bool opened; float openedAt,releaseDelay,nextPair,finishedAt,boundAt; int released; Animation animation; WeaponInfo mineInfo;
+        Missile missile; bool opened, payloadHidden, destructionScheduled; float openedAt,releaseDelay,nextPair,finishedAt,boundAt; int released; Animation animation; WeaponInfo mineInfo;
         const float PairInterval=.08f;
         public void Bind(Missile m){if(!Plugin.InMission||missile==m)return;missile=m;boundAt=Time.time;animation=m.GetComponentInChildren<Animation>(true);releaseDelay=(animation&&animation.clip?animation.clip.length:.77f)+.05f;}
         float Age=>Mathf.Max(missile.timeSinceSpawn,Time.time-boundAt);
@@ -51,7 +51,22 @@ namespace CircuitBreaker
             }
             nextPair=Time.time+PairInterval;if(released==8)finishedAt=Time.time;
         }
-        void Update(){if(!Plugin.InMission||!opened)return;float complete=releaseDelay+3*PairInterval;if(Time.time-openedAt>=complete){foreach(var t in GetComponentsInChildren<Transform>(true))if(t.name=="CBU_InternalPayloadMines")t.gameObject.SetActive(false);}if(released==8&&Time.time-finishedAt>.4f&&missile&&missile.LocalSim&&!missile.disabled){missile.Networkdisabled=true;Destroy(missile.gameObject,4);}}
+        void Update()
+        {
+            if (!Plugin.InMission || !opened) return;
+            if (!payloadHidden && Time.time - openedAt >= releaseDelay + 3 * PairInterval)
+            {
+                payloadHidden = true;
+                foreach (var t in GetComponentsInChildren<Transform>(true))
+                    if (t.name == "CBU_InternalPayloadMines") t.gameObject.SetActive(false);
+            }
+            if (destructionScheduled || released != 8 || Time.time - finishedAt <= .4f ||
+                !missile || !missile.LocalSim || missile.disabled) return;
+
+            destructionScheduled = true;
+            missile.Networkdisabled = true;
+            Destroy(missile.gameObject, 4);
+        }
     }
     public sealed class LocustMine : MonoBehaviour
     {

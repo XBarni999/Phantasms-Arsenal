@@ -12,8 +12,8 @@ namespace Apex6AmmoVisuals
     public sealed class Plugin : BaseUnityPlugin
     {
         private Harmony harmony;
-        private float nextRangeRefresh;
         internal const float EngagementRange = 137000f;
+        private const float Apex8SpeedLimit = 890f / 3.6f;
         private void Awake()
         {
             harmony = new Harmony("ua.ncmod.apex6.ammo-visuals");
@@ -23,29 +23,12 @@ namespace Apex6AmmoVisuals
                 postfix: new HarmonyMethod(typeof(Plugin), nameof(LimitRange)));
             harmony.Patch(AccessTools.Method(typeof(Missile), "StartMissile"),
                 postfix: new HarmonyMethod(typeof(Plugin), nameof(DeployAirWings)));
+            harmony.Patch(AccessTools.Method(typeof(Missile), "ServerFixedUpdate"),
+                prefix: new HarmonyMethod(typeof(Plugin), nameof(LimitApex8Speed)));
             PalletHooks.Install(harmony);
-            RefreshWeaponRanges();
             // Also cover a launcher already loaded when the plugin is enabled.
             foreach (var launcher in FindObjectsOfType<MissileLauncher>()) Attach(launcher);
             Logger.LogInfo("Apex-6 six-rail ammunition visuals enabled.");
-        }
-        private void Update()
-        {
-            if (Time.unscaledTime < nextRangeRefresh) return;
-            nextRangeRefresh = Time.unscaledTime + 2f;
-            RefreshWeaponRanges();
-        }
-        private static void RefreshWeaponRanges()
-        {
-            // Includes definitions loaded by Blueprinter after this plugin's Awake.
-            foreach (var info in Resources.FindObjectsOfTypeAll<WeaponInfo>())
-                if (IsDroneInfo(info))
-                {
-                    info.targetRequirements.maxRange = EngagementRange;
-                    if (info.name == "WI_Apex6_Air") { info.weaponName = "Apex-8"; info.shortName = "APX-8"; }
-                }
-            foreach (var mount in Resources.FindObjectsOfTypeAll<WeaponMount>())
-                if (mount.jsonKey == "Apex6_AirRail") mount.mountName = "Apex-8 Single Rail";
         }
         private static bool IsDroneInfo(WeaponInfo info) => info != null &&
             (info.name == "WI_Apex6_Air" || info.name == "WI_Apex6_Ground" ||
@@ -58,10 +41,22 @@ namespace Apex6AmmoVisuals
             __result = Mathf.Min(__result, EngagementRange);
             noEscapeDistance = Mathf.Min(noEscapeDistance, __result);
         }
+        private static bool IsApex8(WeaponInfo info) => info &&
+            (info.name == "WI_Apex6_Air" || info.name == "WI_Apex8_Ground");
+
+        private static void LimitApex8Speed(Missile __instance)
+        {
+            // The air-launched WeaponInfo also supplies the Apex-8 cargo pallet.
+            if (__instance.speed <= Apex8SpeedLimit || !IsApex8(__instance.GetWeaponInfo())) return;
+
+            var body = __instance.rb;
+            if (body) body.velocity = Vector3.ClampMagnitude(body.velocity, Apex8SpeedLimit);
+        }
+
         private static void DeployAirWings(Missile __instance)
         {
             var info = __instance == null ? null : __instance.GetWeaponInfo();
-            if (info == null || (info.name != "WI_Apex6_Air" && info.name != "WI_Apex8_Ground")) return;
+            if (!IsApex8(info)) return;
             var model = __instance.transform.Find("Apex6_Visual");
             var animation = model == null ? null : model.GetComponentInChildren<Animation>();
             if (animation == null || animation.clip == null) return;

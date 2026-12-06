@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.14
+
+- Reduced Apex-6 to $300,000 and Apex-8 to $550,000 per drone. Updated the eight- and four-drone pallet prices to $2.4 million and $2.2 million.
+- Capped Apex-8 at 890 km/h in the host simulation across aircraft, TEL, and pallet launches.
+- Reduced the conventional R-460 Poseidon to $1.2 million per round for both aircraft and TEL.
+- Rebuilt the Apex-8 airframe, wing roots, intake, nozzle, and surface markings. Fixed opaque materials covering the ground intake and nozzle, and closed gaps in the Apex-6 engine meshes. Updated the gallery.
+- Removed periodic Apex resource scans, made weapon inventory CSV export opt-in outside missions, and reduced redundant I-TGT input and Locust visual processing.
+
 ## 1.1.13
 
 - Added Killjoy HE and Nuclear to the PB-22 Trident's forward and rear internal weapon bays.

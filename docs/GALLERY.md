@@ -1,6 +1,6 @@
 # Weapon gallery
 
-Unity renders of the combined pack's actual editable prefabs, at 2400 × 1350 pixels.
+Unity renders of the editable prefabs in the combined pack.
 
 ## R-460 Poseidon
 The conventional and nuclear aircraft variants share the same exterior, shown once below.
@@ -14,7 +14,9 @@ The conventional and nuclear aircraft variants share the same exterior, shown on
 
 ## Apex
 ![Apex ground drone](images/apex-6.png)
-![Apex airborne drone](images/apex-8.png)
+![Apex-8 air-launched drone](images/apex-8.png)
+![Apex-8 plan view and maintenance markings](images/apex-8-top.png)
+![Apex-8 TEL variant with corrected intake and nozzle materials](images/apex-8-ground.png)
 
 ## Circuit Breaker
 ![Blackout HPM missile](images/blackout.png)
