@@ -24,3 +24,8 @@ The conventional and nuclear aircraft variants share the same exterior, shown on
 ![Lawn Chair dispenser](images/lawn-chair.png)
 ![Locust contact mine](images/locust-mine.png)
 ![Zhdan smart mine](images/zhdan-mine.png)
+
+## SPICE-1000 prototype
+
+![SPICE-1000 with its wings deployed](images/spice-1000.png)
+![Two SPICE-1000s with their wings folded on the dual rack](images/spice-1000-dual.png)

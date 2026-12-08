@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Expanded aircraft and pylon compatibility for Apex, Poseidon, Blackout, Locust and Lawn Chair through matching vanilla mounts. Locust and Lawn Chair keep their multi-store racks. Killjoy keeps its dedicated station rules.
+- Added a SPICE-1000 prototype with single and dual racks for vanilla bomb stations.
+
 ## 1.1.14
 
 - Reduced Apex-6 to $300,000 and Apex-8 to $550,000 per drone. Updated the eight- and four-drone pallet prices to $2.4 million and $2.2 million.

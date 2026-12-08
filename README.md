@@ -1,6 +1,6 @@
 # Phantasm's Arsenal
 
-One DLL containing four editable Blueprinter weapon packs and an **I-TGT GPS targeting system** for **Nuclear Option**.
+One DLL containing editable Blueprinter weapon packs and an **I-TGT GPS targeting system** for **Nuclear Option**.
 
 ![Blackout missile rendered in Unity](docs/images/blackout.png)
 
@@ -12,6 +12,14 @@ One DLL containing four editable Blueprinter weapon packs and an **I-TGT GPS tar
 | Killjoy | HSM-290 conventional and nuclear ballistic missiles |
 | Apex | Apex drones, airborne variants and cargo pallets |
 | Circuit Breaker | Blackout HPM missile, Locust mine dispensers, Lawn Chair and Zhdan smart mines |
+
+## In development
+
+The 1.1.15 test build expands aircraft and station coverage by inheriting compatible vanilla pylon options. Apex drones and pallets, airborne Poseidon variants, AGM-180 Blackout, Locust and Lawn Chair appear on stations that offer the matching stock mounts, including on mod aircraft with those mounts. Locust and Lawn Chair retain their two- and three-dispenser racks. Killjoy uses the dedicated stations listed below.
+
+The SPICE-1000 prototype offers single and dual racks on stations that support vanilla bombs. Each compatible physical station can carry up to two SPICE-1000s, so six bomb stations can carry up to twelve.
+
+![SPICE-1000 prototype with its wings deployed, rendered from the Unity prefab](docs/images/spice-1000.png)
 
 ## What each weapon does
 
