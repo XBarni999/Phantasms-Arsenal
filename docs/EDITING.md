@@ -39,6 +39,10 @@ Each pack has its own folder: **Poseidon**, **Killjoy**, **Apex**, **CircuitBrea
 
 Edit the combined pack directly. Original separate mod folders are retained as reference; their Unity GUIDs differ from the combined copy. Keep internal weapon keys unchanged unless you also update runtime matching logic. Existing custom names and icons were copied without redesign.
 
+Arsenal also adds mount options at runtime based on the stock mounts already present in each station. See `Runtime/AircraftMountCompatibility.cs` for the stock-to-Arsenal mappings. Locust and Lawn Chair use separate matching rules for single, dual, and triple racks and internal bays. Apex pallets require an existing pallet option and a cargo door. Aircraft that adopt the supported stock mounts receive the corresponding options when Blueprinter finishes loading or when the game initializes the aircraft or its loadout screen.
+
+The SPICE-1000 prototype uses the stock optical glide-bomb components and supports the existing I-TGT designation flow. Its editor assets are in `Packs/Spice1000`. The 60 km target-range setting and in-game damage value are balance parameters. Stations that offer a stock bomb get single and dual options, with a maximum of two SPICE rounds per physical hardpoint.
+
 Runtime C# belongs under the repository's `Runtime` folders. Gameplay scripts are compiled into the DLL, not imported as duplicate game scripts in Unity.
 
 ## Build

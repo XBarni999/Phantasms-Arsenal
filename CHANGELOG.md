@@ -1,9 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.1.15
 
 - Expanded aircraft and pylon compatibility for Apex, Poseidon, Blackout, Locust and Lawn Chair through matching vanilla mounts. Locust and Lawn Chair keep their multi-store racks. Killjoy keeps its dedicated station rules.
-- Added a SPICE-1000 prototype with single and dual racks for vanilla bomb stations.
+- Added the SPICE-1000 optical glide bomb at $220,000 each. Compatible vanilla bomb stations can use single or dual racks. Both holders on the dual rack have independent Blueprinter bindings.
+- Lowered the single Poseidon mount on the KR-33 Agni to clear its stock pylon.
+- Reworked AGM-180 Blackout surface markings, panel normals and nozzle materials.
+- Updated I-TGT key capture and added optional hotkey tracing.
 
 ## 1.1.14
 

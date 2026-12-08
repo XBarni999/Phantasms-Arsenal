@@ -1,6 +1,6 @@
 # Weapon gallery
 
-Unity renders of the editable prefabs in the combined pack.
+Renders of the editable prefabs and source models in the combined pack.
 
 ## R-460 Poseidon
 The conventional and nuclear aircraft variants share the same exterior, shown once below.
@@ -20,12 +20,13 @@ The conventional and nuclear aircraft variants share the same exterior, shown on
 
 ## Circuit Breaker
 ![Blackout HPM missile](images/blackout.png)
+![Blackout nozzle finish and heat tint](images/blackout-nozzle.png)
 ![Locust mine dispenser](images/locust.png)
 ![Lawn Chair dispenser](images/lawn-chair.png)
 ![Locust contact mine](images/locust-mine.png)
 ![Zhdan smart mine](images/zhdan-mine.png)
 
-## SPICE-1000 prototype
+## SPICE-1000
 
 ![SPICE-1000 with its wings deployed](images/spice-1000.png)
 ![Two SPICE-1000s with their wings folded on the dual rack](images/spice-1000-dual.png)

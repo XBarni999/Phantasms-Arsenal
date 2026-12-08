@@ -4,7 +4,7 @@ One DLL containing editable Blueprinter weapon packs and an **I-TGT GPS targetin
 
 ![Blackout missile rendered in Unity](docs/images/blackout.png)
 
-[Download the DLL](https://github.com/XBarni999/Phantasms-Arsenal/raw/refs/heads/main/dist/Phantasms-Arsenal.dll) · [GPS quick start](docs/ITGT-QUICKSTART.md) · [GPS planning guide](docs/ITGT-GUIDE.md) · [Weapon gallery](docs/GALLERY.md) · [Editing guide](docs/EDITING.md)
+[Download the latest release](https://github.com/XBarni999/Phantasms-Arsenal/releases/latest) · [GPS quick start](docs/ITGT-QUICKSTART.md) · [GPS planning guide](docs/ITGT-GUIDE.md) · [Weapon gallery](docs/GALLERY.md) · [Editing guide](docs/EDITING.md)
 
 | Pack | Weapons |
 | --- | --- |
@@ -12,14 +12,17 @@ One DLL containing editable Blueprinter weapon packs and an **I-TGT GPS targetin
 | Killjoy | HSM-290 conventional and nuclear ballistic missiles |
 | Apex | Apex drones, airborne variants and cargo pallets |
 | Circuit Breaker | Blackout HPM missile, Locust mine dispensers, Lawn Chair and Zhdan smart mines |
+| SPICE-1000 | Optical glide bomb with single and dual racks |
 
-## In development
+## Aircraft and pylon compatibility
 
-The 1.1.15 test build expands aircraft and station coverage by inheriting compatible vanilla pylon options. Apex drones and pallets, airborne Poseidon variants, AGM-180 Blackout, Locust and Lawn Chair appear on stations that offer the matching stock mounts, including on mod aircraft with those mounts. Locust and Lawn Chair retain their two- and three-dispenser racks. Killjoy uses the dedicated stations listed below.
+Arsenal adds Apex drones and pallets, airborne Poseidon variants, AGM-180 Blackout, Locust and Lawn Chair to stations that offer matching vanilla mounts. This works for stock and mod aircraft without requiring an aircraft-specific operation for each compatible station. Locust and Lawn Chair retain their two- and three-dispenser racks. Killjoy uses the dedicated stations listed below.
 
-The SPICE-1000 prototype offers single and dual racks on stations that support vanilla bombs. Each compatible physical station can carry up to two SPICE-1000s, so six bomb stations can carry up to twelve.
+### SPICE-1000 — optical glide bomb
 
-![SPICE-1000 prototype with its wings deployed, rendered from the Unity prefab](docs/images/spice-1000.png)
+Choose a single or dual rack on a station that supports vanilla bombs. Each compatible physical station can carry up to two SPICE-1000s, so six bomb stations can carry up to twelve. Each bomb costs $220,000.
+
+![SPICE-1000 with its wings deployed, rendered from the Unity prefab](docs/images/spice-1000.png)
 
 ## What each weapon does
 
@@ -109,7 +112,7 @@ Before installing, move the separate Poseidon, Killjoy, Apex and Circuit Breaker
 
 ## Gallery
 
-All images are rendered from the editable weapon prefabs in Unity. See [the gallery](docs/GALLERY.md).
+The gallery shows renders from the editable weapon prefabs and their source models. See [the gallery](docs/GALLERY.md).
 
 ## Editing and building
 
@@ -121,6 +124,6 @@ The DLL preserves each pack's runtime plugin and configuration identity. A singl
 
 ## Validation
 
-Release compilation and source/embedded bundle SHA-256 checks passed when the package was prepared. A combined loadout/launch test is still required.
+Release compilation and source/embedded bundle SHA-256 checks passed. On the Nuclear Option 0.34.6 test installation, 1.1.15 registered 595 additional Arsenal mount options across 36 aircraft. A SPICE-1000 drop was tested before the dual-rack visual fix. Clearance and release behaviour across aircraft remain to be checked in flight.
 
 I-TGT was opened in Tutorial 3 and Depot Strike. Topographic rendering, mark creation, GPO-500 assignment and a normal-trigger coordinate release were verified in a mission. GPO-500 ammunition changed from 12 to 11 and its initialized seeker logged the assigned GPS coordinate. This does not establish impact accuracy or terminal acquisition for every supported weapon. See [I-TGT validation](docs/ITGT-VALIDATION.md) for the tested build and remaining checks.

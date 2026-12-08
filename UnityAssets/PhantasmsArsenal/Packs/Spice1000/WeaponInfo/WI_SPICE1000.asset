@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1706624141, guid: 06dd3d5416bf43ea368cc39ff96e6d5a, type: 3}
+  m_Name: WI_SPICE1000
+  m_EditorClassIdentifier: 
+  weaponPrefab: {fileID: 1709254077376921, guid: c024c5024e0241d4fb1deb408bfdd181,
+    type: 3}
+  effectiveness:
+    antiSurface: 0.5
+    antiAir: 0.2
+    antiMissile: 0
+    antiRadar: 0
+  targetRequirements:
+    lineOfSight: 0
+    minAltitude: 0
+    maxAltitude: 100
+    minRange: 1000
+    maxRange: 60000
+    maxSpeed: 30
+    minIR: 0
+    minRadar: 0
+    minAlignment: 30
+    minOwnerSpeed: 200
+    minValue: 0
+  pK: 2
+  weaponName: SPICE-1000
+  shortName: SPICE-1000
+  description: Optically guided glide bomb. Coordinates available through I-TGT.
+    Prototype targeting limit 60 km.
+  fireInterval: 0.3
+  muzzleVelocity: 0
+  maxSpeed: -1
+  dragCoef: 0.1
+  gravMult: 1
+  pierceDamage: 350
+  blastDamage: 350
+  weaponIcon: {fileID: 21300000, guid: 3ff3ffcc7071db2428e844108aacd233, type: 2}
+  armorTierEffectiveness: 7
+  airburstHeight: 0
+  visibilityWhenFired: 0
+  costPerRound: 0.22
+  massPerRound: 453
+  useWeaponDoors: 1
+  boresight: 0
+  laserGuided: 0
+  missile: 0
+  bomb: 0
+  glideBomb: 1
+  gun: 0
+  overHorizon: 0
+  nuclear: 0
+  strategic: 0
+  energy: 0
+  jammer: 0
+  troops: 0
+  hideInDisplay: 0
+  cargo: 0
+  rearmGround: 0
+  rearmShip: 0
+  sling: 0

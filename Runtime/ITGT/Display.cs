@@ -12,6 +12,10 @@ namespace PhantasmsArsenal.ITGT
         static Display instance;
         static readonly BepInEx.Logging.ManualLogSource Log = BepInEx.Logging.Logger.CreateLogSource("I-TGT");
         const CursorFlags DisplayCursor = (CursorFlags)0x20000000;
+        const CursorFlags HotkeyBlockers = CursorFlags.GameMenu | CursorFlags.SelectionMenu |
+            CursorFlags.Dialogue | CursorFlags.Chat | CursorFlags.Loading |
+            CursorFlags.EmptyScene | CursorFlags.NotInGame;
+        static readonly KeyCode[] KeyCodes = (KeyCode[])System.Enum.GetValues(typeof(KeyCode));
         readonly List<Mark> marks = new List<Mark>();
         readonly Dictionary<string, Mark> assignments = new Dictionary<string, Mark>();
         readonly Dictionary<Hardpoint, Mark> pylonAssignments = new Dictionary<Hardpoint, Mark>();
@@ -25,6 +29,7 @@ namespace PhantasmsArsenal.ITGT
         ConfigEntry<KeyCode> toggle;
         ConfigEntry<bool> replaceMap;
         ConfigEntry<bool> exportInventory;
+        ConfigEntry<bool> traceHotkeys;
         ConfigEntry<float> windowWidth, windowHeight;
         Harmony harmony;
         Aircraft lastAircraft;
@@ -34,6 +39,8 @@ namespace PhantasmsArsenal.ITGT
         bool positioned;
         bool capturingKey;
         bool captureArmKey;
+        int captureFrame;
+        string captureMessage;
         ConfigEntry<KeyCode> armKey;
         int selected, nextID = 1;
         Vector2 center;
@@ -103,6 +110,8 @@ namespace PhantasmsArsenal.ITGT
             armKey = config.Bind("I-TGT", "ArmKey", KeyCode.F7, "Arm or disarm GPS targeting without opening the MFD.");
             exportInventory = config.Bind("Diagnostics", "ExportWeaponInventory", false,
                 "Refresh the weapon and hardpoint CSVs while outside a mission.");
+            traceHotkeys = config.Bind("Diagnostics", "TraceHotkeys", false,
+                "Log I-TGT key presses and reasons why a press was ignored.");
             replaceMap = config.Bind("I-TGT", "TopographicGameMap", false, "Use the generated relief and 100 m contours on the native map too.");
             windowWidth = config.Bind("I-TGT", "WindowWidth", 620f, new ConfigDescription("MFD width in pixels.", new AcceptableValueRange<float>(480, 1200)));
             windowHeight = config.Bind("I-TGT", "WindowHeight", 640f, new ConfigDescription("MFD height in pixels.", new AcceptableValueRange<float>(540, 1200)));
@@ -110,6 +119,8 @@ namespace PhantasmsArsenal.ITGT
             harmony = new Harmony("ua.ncmod.arsenal.itgt");
             Guidance.Install(harmony);
             harmony.Patch(AccessTools.Method(typeof(SettingsMenu), "Start"), postfix: new HarmonyMethod(typeof(Display), nameof(SettingsOpened)));
+            harmony.Patch(AccessTools.Method(typeof(SettingsMenu), "CloseSettingsMenu"),
+                prefix: new HarmonyMethod(typeof(Display), nameof(SettingsClosed)));
             harmony.Patch(AccessTools.Method(typeof(Rewired.Player), "GetAxis", new[] { typeof(string) }), prefix: new HarmonyMethod(typeof(Display), nameof(CameraAxis)));
         }
         static bool CameraAxis(string __0, ref float __result)
@@ -118,10 +129,16 @@ namespace PhantasmsArsenal.ITGT
             __result = 0; return false;
         }
         static void SettingsOpened(SettingsMenu __instance) { __instance.gameObject.AddComponent<GPSSettingsPanel>(); }
+        static void SettingsClosed()
+        {
+            if (!instance) return;
+            instance.capturingKey = false;
+            instance.captureMessage = null;
+        }
         public sealed class GPSSettingsPanel : MonoBehaviour
         {
             void OnGUI() { if (instance && instance.button != null) instance.DrawSettings(); }
-            void OnDestroy() { if (instance) instance.capturingKey = false; }
+            void OnDisable() => SettingsClosed();
         }
         void DrawSettings()
         {
@@ -129,17 +146,77 @@ namespace PhantasmsArsenal.ITGT
             Fill(panel, new Color(.075f, .10f, .09f, .97f));
             GUI.Label(new Rect(panel.x + 12, panel.y + 8, 288, 24), "I-TGT GPS SETTINGS", label);
             if (Button(new Rect(panel.x + 12, panel.y + 40, 288, 30), capturingKey && !captureArmKey ? "PRESS KEY  /  ESC CANCELS" : "OPEN / CLOSE: " + toggle.Value))
-            { capturingKey = true; captureArmKey = false; }
+                BeginCapture(false);
             if (Button(new Rect(panel.x + 12, panel.y + 78, 288, 30), capturingKey && captureArmKey ? "PRESS KEY  /  ESC CANCELS" : "ARM / DISARM GPS: " + armKey.Value))
-            { capturingKey = true; captureArmKey = true; }
+                BeginCapture(true);
             if (Button(new Rect(panel.x + 12, panel.y + 116, 288, 26), "MAP: " + MapMode)) ToggleMap();
-            GUI.Label(new Rect(panel.x + 12, panel.y + 148, 288, 22), "Bindings save automatically", small);
+            GUI.Label(new Rect(panel.x + 12, panel.y + 148, 288, 22), captureMessage ?? "Bindings save automatically", small);
             var e = Event.current;
             if (!capturingKey || e.type != EventType.KeyDown || e.keyCode == KeyCode.None) return;
+            CaptureBinding(e.keyCode);
+            e.Use();
+        }
+        void BeginCapture(bool arm)
+        {
+            capturingKey = true;
+            captureArmKey = arm;
+            captureFrame = Time.frameCount;
+            captureMessage = null;
+        }
+        void CaptureBinding(KeyCode key)
+        {
+            if (key == KeyCode.Escape)
+            {
+                capturingKey = false;
+                captureMessage = null;
+                return;
+            }
+            if (key == (captureArmKey ? toggle.Value : armKey.Value))
+            {
+                captureMessage = "Key already used by the other I-TGT action";
+                return;
+            }
             var binding = captureArmKey ? armKey : toggle;
-            if (e.keyCode != KeyCode.Escape && e.keyCode != (captureArmKey ? toggle.Value : armKey.Value))
-            { binding.Value = e.keyCode; binding.ConfigFile.Save(); }
-            capturingKey = false; e.Use();
+            binding.Value = key;
+            capturingKey = false;
+            captureMessage = null;
+            if (traceHotkeys.Value) Trace($"Binding saved: {binding.Definition.Key} = {key}.");
+        }
+        void UpdateHotkeys(Aircraft aircraft)
+        {
+            if (capturingKey)
+            {
+                if (Time.frameCount == captureFrame) return;
+                // Poll independently of IMGUI so an event used by another menu
+                // can still be captured. Keep mouse clicks available to the panel.
+                foreach (var key in KeyCodes)
+                {
+                    if (key == KeyCode.None || (key >= KeyCode.Mouse0 && key <= KeyCode.Mouse6) ||
+                        !Input.GetKeyDown(key)) continue;
+                    CaptureBinding(key);
+                    break;
+                }
+                return;
+            }
+
+            bool togglePressed = toggle.Value != KeyCode.None && Input.GetKeyDown(toggle.Value);
+            bool armPressed = armKey.Value != KeyCode.None && armKey.Value != toggle.Value && Input.GetKeyDown(armKey.Value);
+            if (!togglePressed && !armPressed) return;
+
+            var flags = CursorManager.GetFlags();
+            if (!aircraft || aircraft.disabled || (flags & HotkeyBlockers) != 0)
+            {
+                if (traceHotkeys.Value)
+                    Trace($"Ignored I-TGT {(togglePressed ? toggle.Value : armKey.Value)}. Cursor={flags}, aircraft ready={(aircraft && !aircraft.disabled)}.");
+                return;
+            }
+            if (togglePressed) SetVisible(!visible);
+            if (armPressed) ToggleArmed(true);
+            if (traceHotkeys.Value)
+            {
+                if (togglePressed) Trace($"I-TGT {toggle.Value}: MFD {(visible ? "open" : "closed")}.");
+                if (armPressed) Trace($"I-TGT {armKey.Value}: {message}.");
+            }
         }
         void Update()
         {
@@ -160,14 +237,12 @@ namespace PhantasmsArsenal.ITGT
             {
                 SetVisible(false); armed = false;
                 if (!SceneSingleton<DynamicMap>.i) topography.Dispose();
+                UpdateHotkeys(aircraft);
                 return;
             }
             topography.Update(SceneSingleton<DynamicMap>.i, replaceMap.Value);
-            if (!capturingKey && !CursorManager.GetFlag(CursorFlags.GameMenu) && Input.GetKeyDown(toggle.Value)) SetVisible(!visible);
-            if (!capturingKey && !DynamicMap.mapMaximized &&
-                (CursorManager.GetFlags() & ~DisplayCursor) == CursorFlags.None &&
-                armKey.Value != toggle.Value && Input.GetKeyDown(armKey.Value)) ToggleArmed(true);
-            if (visible && Input.GetKeyDown(KeyCode.Escape)) SetVisible(false);
+            UpdateHotkeys(aircraft);
+            if (!capturingKey && visible && Input.GetKeyDown(KeyCode.Escape)) SetVisible(false);
         }
         void SetVisible(bool value)
         {

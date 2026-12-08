@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
     <AssemblyName>Phantasms-Arsenal</AssemblyName>
-    <Version>1.1.14</Version>
+    <Version>1.1.15</Version>
     <LangVersion>latest</LangVersion>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <GameDir Condition="'$(GameDir)' == ''">F:\Games\Nuclear.Option.v0.34.1</GameDir>
@@ -103,6 +103,7 @@
     <Compile Include="Apex\Pallet.cs" />
     <Compile Include="Poseidon\PoseidonTELRuntime.cs" />
     <Compile Include="ArsenalPlugin.cs" />
+    <Compile Include="AircraftMountCompatibility.cs" />
     <Compile Include="ITGT\Display.cs" />
     <Compile Include="ITGT\TopographicMap.cs" />
     <Compile Include="ITGT\Guidance.cs" />
