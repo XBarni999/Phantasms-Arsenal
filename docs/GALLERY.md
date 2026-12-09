@@ -2,6 +2,12 @@
 
 Renders of the editable prefabs and source models in the combined pack.
 
+## HAVE DASH II
+
+![HAVE DASH II model render](images/have-dash-ii.png)
+![HAVE DASH II recessed nozzle detail](images/have-dash-ii-nozzle.png)
+![HAVE DASH II on its external rail in Unity](images/have-dash-ii-mounted.png)
+
 ## R-460 Poseidon
 The conventional and nuclear aircraft variants share the same exterior, shown once below.
 

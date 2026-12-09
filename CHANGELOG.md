@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.16
+
+- Added HAVE DASH II, a low-signature air-to-air missile with faster acceleration than the stock Scythe.
+- Uses native team datalink in midcourse and begins onboard radar search within 9 km of the estimated target position. Radar warnings use the game's native logic.
+- Added external and internal single-missile mounts that inherit support from compatible Scythe stations, including F-22E stations.
+- Added a faceted model, recessed nozzle, custom loadout icon and stock-based exhaust tuned for both motor stages.
+
 ## 1.1.15
 
 - Expanded aircraft and pylon compatibility for Apex, Poseidon, Blackout, Locust and Lawn Chair through matching vanilla mounts. Locust and Lawn Chair keep their multi-store racks. Killjoy keeps its dedicated station rules.

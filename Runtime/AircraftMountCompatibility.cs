@@ -9,6 +9,9 @@ namespace PhantasmsArsenal
 {
     internal sealed class AircraftMountCompatibility : IDisposable
     {
+        private const string HaveDashExternal = "HaveDashII_Single";
+        private const string HaveDashInternal = "HaveDashII_SingleInternal";
+
         private sealed class Rule
         {
             public readonly string Mount;
@@ -27,6 +30,12 @@ namespace PhantasmsArsenal
         // store count, and JSON key for existing loadouts and multiplayer.
         private static readonly Rule[] Rules =
         {
+            new Rule(HaveDashExternal, null, "AAM2_single", "AAM2_double", "AAM2_triple",
+                "Aryx_Interceptor1_AAM2_Triple_Compact", "baanish_icarus_AAM2_conformal"),
+            new Rule(HaveDashInternal, null, "AAM2_single_internal", "AAM2_double_internal", "AAM2_triple_internal",
+                "AAM2x8", "Aryx_KingRaptor_AAM2_x2_Internal_Compact", "Aryx_KingRaptor_AAM2_x3_Internal_Compact",
+                "Aryx_Interceptor1_AAM2_Quad_Internal",
+                "JP_FS20E_FULL_AAM2_single_internal"),
             new Rule("Apex6_AirRail", null, "AGM_heavy_single", "AGM_heavy_internal*", "AGM84H_Mount*",
                 "bomb_250_single", "bomb_250_single_kukri", "bomb_250_internal",
                 "bomb_250_glide_single", "bomb_250_glide_internal"),
@@ -211,11 +220,19 @@ namespace PhantasmsArsenal
             if (station?.weaponOptions == null || station.weaponOptions.Count == 0 || mounts == null) return 0;
             var existing = new HashSet<string>(StringComparer.Ordinal);
             bool stockBombStation = false;
+            bool scytheExternal = false;
+            bool scytheInternal = false;
+            var scytheInfo = mounts.TryGetValue("AAM2_single", out var scythe) && scythe ? scythe.info : null;
             foreach (var option in station.weaponOptions)
             {
                 if (!option || string.IsNullOrEmpty(option.jsonKey)) continue;
                 existing.Add(option.jsonKey);
                 stockBombStation |= option.jsonKey.StartsWith("bomb_", StringComparison.Ordinal);
+                if (scytheInfo && option.info == scytheInfo && !option.NotAllowed(false))
+                {
+                    scytheExternal |= !option.missileBay;
+                    scytheInternal |= option.missileBay;
+                }
             }
             int additions = 0;
             foreach (var rule in Rules)
@@ -226,7 +243,8 @@ namespace PhantasmsArsenal
                     Array.Exists(rule.Donors, donor => donor.EndsWith("*", StringComparison.Ordinal)
                         ? station.weaponOptions.Exists(option => option && MatchesDonor(option.jsonKey, donor))
                         : existing.Contains(donor));
-                if (!hasDonor) continue;
+                if (!hasDonor && !(rule.Mount == HaveDashExternal && scytheExternal) &&
+                    !(rule.Mount == HaveDashInternal && scytheInternal)) continue;
                 if (mount.Cargo && (station.hardpoints == null ||
                     !station.hardpoints.Exists(h => h?.bayDoors?.Length > 0 && h.GetCargoDoor()))) continue;
 

@@ -2,7 +2,7 @@
 
 One DLL containing editable Blueprinter weapon packs and an **I-TGT GPS targeting system** for **Nuclear Option**.
 
-![Blackout missile rendered in Unity](docs/images/blackout.png)
+![HAVE DASH II model with faceted body and high-visibility markings](docs/images/have-dash-ii.png)
 
 [Download the latest release](https://github.com/XBarni999/Phantasms-Arsenal/releases/latest) · [GPS quick start](docs/ITGT-QUICKSTART.md) · [GPS planning guide](docs/ITGT-GUIDE.md) · [Weapon gallery](docs/GALLERY.md) · [Editing guide](docs/EDITING.md)
 
@@ -13,6 +13,7 @@ One DLL containing editable Blueprinter weapon packs and an **I-TGT GPS targetin
 | Apex | Apex drones, airborne variants and cargo pallets |
 | Circuit Breaker | Blackout HPM missile, Locust mine dispensers, Lawn Chair and Zhdan smart mines |
 | SPICE-1000 | Optical glide bomb with single and dual racks |
+| HAVE DASH II | Low-signature radar-guided air-to-air missile with external and internal mounts |
 
 ## Aircraft and pylon compatibility
 
@@ -25,6 +26,12 @@ Choose a single or dual rack on a station that supports vanilla bombs. Each comp
 ![SPICE-1000 with its wings deployed, rendered from the Unity prefab](docs/images/spice-1000.png)
 
 ## What each weapon does
+
+### HAVE DASH II
+
+HAVE DASH II uses Nuclear Option's native team datalink after launch. Its onboard radar starts searching within 9 km of the estimated target position. The missile has a smaller in-game radar signature on the rail and in flight, and accelerates faster than the stock Scythe.
+
+Each missile costs $1.335 million. Compatible Scythe stations, including the F-22E's supported wing stations and internal bays, can carry one HAVE DASH II per station. [Model and mount previews](docs/GALLERY.md#have-dash-ii)
 
 ### R-460 Poseidon — anti-ship cruise missiles
 
@@ -124,6 +131,8 @@ The DLL preserves each pack's runtime plugin and configuration identity. A singl
 
 ## Validation
 
-Release compilation and source/embedded bundle SHA-256 checks passed. On the Nuclear Option 0.34.6 test installation, 1.1.15 registered 595 additional Arsenal mount options across 36 aircraft. A SPICE-1000 drop was tested before the dual-rack visual fix. Clearance and release behaviour across aircraft remain to be checked in flight.
+Release compilation and source/embedded bundle SHA-256 checks passed against Nuclear Option 0.34.6. The 1.1.16 bundle was checked for the HAVE DASH II seeker settings, motor stages, exhaust and icon. The final seeker transition timing has yet to be measured in a mission.
+
+In 1.1.15 testing, Arsenal registered 595 additional mount options across 36 aircraft. A SPICE-1000 drop was tested before the dual-rack visual fix. Clearance and release behaviour across aircraft remain to be checked in flight.
 
 I-TGT was opened in Tutorial 3 and Depot Strike. Topographic rendering, mark creation, GPO-500 assignment and a normal-trigger coordinate release were verified in a mission. GPO-500 ammunition changed from 12 to 11 and its initialized seeker logged the assigned GPS coordinate. This does not establish impact accuracy or terminal acquisition for every supported weapon. See [I-TGT validation](docs/ITGT-VALIDATION.md) for the tested build and remaining checks.
