@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.17 — MPBM & QAAM
+
+Two Ace Combat Zero–inspired additions for Nuclear Option, with original models and textures.
+
+- **MPBM** ($3.2M, 24 km) works against air and surface targets. It has a custom exhaust and smoke trail, one burst, and the game's Piledriver explosion effects. Look for it on compatible Piledriver stations outside combined bays.
+- **QAAM** ($950K, 8 km) can make one more pass after a miss while its motor is running. It inherits compatible MMR-S3 stations, including single, twin and triple racks.
+- Both use alternative stock mounts on aircraft without the preferred stations. The HUD keeps shorter range estimates when launch conditions limit reach.
+
 ## 1.1.16
 
 - Added HAVE DASH II, a low-signature air-to-air missile with faster acceleration than the stock Scythe.

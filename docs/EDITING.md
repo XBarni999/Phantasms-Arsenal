@@ -4,7 +4,9 @@ Open the Blueprinter project and navigate to:
 
 `Assets/Blueprinter/Mods/PhantasmsArsenal/Packs/`
 
-Each pack has its own folder: **Poseidon**, **Killjoy**, **Apex**, **CircuitBreaker**.
+Each pack has its own folder: **Poseidon**, **Killjoy**, **Apex**, **CircuitBreaker**, **HaveDashII**, **Spice1000** and **ExperimentalMissiles**.
+
+MPBM and QAAM share the ExperimentalMissiles folder. The editable Blender sources live in `Art/MissilePrototypes`. The editor script expects the checkout beside Blueprinter-Editor in a folder named Phantasm's Arsenal. Set the ARSENAL_REPOSITORY environment variable before starting Unity to override this path.
 
 | Folder | What to edit |
 | --- | --- |

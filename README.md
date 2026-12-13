@@ -2,12 +2,14 @@
 
 One DLL containing editable Blueprinter weapon packs and an **I-TGT GPS targeting system** for **Nuclear Option**.
 
-![HAVE DASH II model with faceted body and high-visibility markings](docs/images/have-dash-ii.png)
+![MPBM and QAAM source models](docs/images/mpbm-qaam.png)
 
 [Download the latest release](https://github.com/XBarni999/Phantasms-Arsenal/releases/latest) · [GPS quick start](docs/ITGT-QUICKSTART.md) · [GPS planning guide](docs/ITGT-GUIDE.md) · [Weapon gallery](docs/GALLERY.md) · [Editing guide](docs/EDITING.md)
 
 | Pack | Weapons |
 | --- | --- |
+| MPBM | Heavy air and surface missile with a single area burst |
+| QAAM | Short-range infrared missile with one possible return pass |
 | Poseidon | R-460 aircraft, nuclear and TEL anti-ship variants |
 | Killjoy | HSM-290 conventional and nuclear ballistic missiles |
 | Apex | Apex drones, airborne variants and cargo pallets |
@@ -27,7 +29,17 @@ Choose a single or dual rack on a station that supports vanilla bombs. Each comp
 
 ## What each weapon does
 
+### MPBM & QAAM
+
+**MPBM** costs $3.2 million and has a configured range of 24 km. It uses radar for air targets and optical tracking for surface targets. The missile produces one burst with native Piledriver effects. Check regular Piledriver pylons and bays. Combined bays are excluded.
+
+**QAAM** costs $950,000 and has a configured range of 8 km. After a close miss it can turn back once if it still has power and a valid target. Check MMR-S3 stations for single, twin and triple options.
+
+Both look for alternative stock stations if the preferred family is absent. The HUD can show a shorter estimate depending on flight conditions. [View the models and exhaust previews](docs/GALLERY.md#mpbm-and-qaam)
+
 ### HAVE DASH II
+
+![HAVE DASH II model](docs/images/have-dash-ii.png)
 
 HAVE DASH II uses Nuclear Option's native team datalink after launch. Its onboard radar starts searching within 9 km of the estimated target position. The missile has a smaller in-game radar signature on the rail and in flight, and accelerates faster than the stock Scythe.
 
@@ -113,7 +125,7 @@ The native game map uses the generated topographic background by default. **TOPO
 
 ## Installation
 
-Requires BepInEx and Blueprinter **2.0.1 or newer**. Install `dist/Phantasms-Arsenal.dll` in `BepInEx/plugins/PhantasmsArsenal/`.
+Requires BepInEx and Blueprinter **2.0.1 or newer**. Extract the release ZIP into the game folder or replace the existing `Phantasms-Arsenal.dll` under `BepInEx/plugins/`. Keep only one copy.
 
 Before installing, move the separate Poseidon, Killjoy, Apex and Circuit Breaker DLLs and `.nobp` files outside `BepInEx/plugins`. The Arsenal replaces them and uses their existing weapon identities and configuration IDs. Loading both copies can duplicate weapons or patches. Third-party aircraft packs remain separate dependencies for their optional carrier integrations.
 
@@ -131,7 +143,7 @@ The DLL preserves each pack's runtime plugin and configuration identity. A singl
 
 ## Validation
 
-Release compilation and source/embedded bundle SHA-256 checks passed against Nuclear Option 0.34.6. The 1.1.16 bundle was checked for the HAVE DASH II seeker settings, motor stages, exhaust and icon. The final seeker transition timing has yet to be measured in a mission.
+Release compilation and source/embedded bundle SHA-256 checks passed against Nuclear Option 0.34.6. The 1.1.17 bundle was checked for nine MPBM and QAAM mounts, range settings, textures, exhaust materials and stock explosion references. The final MPBM airburst change has not been verified in a mission.
 
 In 1.1.15 testing, Arsenal registered 595 additional mount options across 36 aircraft. A SPICE-1000 drop was tested before the dual-rack visual fix. Clearance and release behaviour across aircraft remain to be checked in flight.
 

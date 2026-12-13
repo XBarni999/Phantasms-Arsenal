@@ -120,15 +120,35 @@ namespace PhantasmsArsenal
         private static void AfterBlueprinterOps(Encyclopedia __0)
         {
             if (!__0 || __0.aircraft == null || instance == null) return;
-            int additions = 0, aircraftCount = 0;
+            int additions = 0, aircraftCount = 0, both = 0, combined = 0;
+            var missing = new List<string>();
             var byMount = new Dictionary<string, int>(StringComparer.Ordinal);
             foreach (var definition in __0.aircraft)
             {
                 int count = ApplyDefinition(definition, Encyclopedia.WeaponLookup, byMount);
+                if (definition && definition.unitPrefab)
+                {
+                    var sets = definition.unitPrefab.GetComponentInChildren<WeaponManager>(true)?.hardpointSets;
+                    if (sets != null && sets.Length > 0)
+                    {
+                        bool air = false, strike = false;
+                        foreach (var set in sets)
+                        {
+                            if (set?.weaponOptions == null) continue;
+                            air |= set.weaponOptions.Exists(o => o && o.jsonKey?.StartsWith("QAAM_", StringComparison.Ordinal) == true);
+                            if (!set.weaponOptions.Exists(o => o && o.jsonKey?.StartsWith("MPBM_", StringComparison.Ordinal) == true)) continue;
+                            strike = true;
+                            if (IsCombined(set)) combined++;
+                        }
+                        if (air && strike) both++;
+                        else missing.Add(definition.jsonKey + (air ? " (no MPBM)" : strike ? " (no QAAM)" : " (neither)"));
+                    }
+                }
                 if (count == 0) continue;
                 additions += count;
                 aircraftCount++;
             }
+            instance.log.LogInfo($"QAAM and MPBM on {both} aircraft, MPBM combined slots: {combined}. Missing: {string.Join(", ", missing)}");
             instance.log.LogInfo($"Stock hardpoints added {additions} Arsenal options across {aircraftCount} aircraft.");
             foreach (var result in byMount)
                 instance.log.LogInfo($"Stock hardpoints added {result.Key} to {result.Value} stations.");
@@ -149,6 +169,7 @@ namespace PhantasmsArsenal
 
         private static void BeforeStationOptions(HardpointSet __2)
         {
+            ApplyMissiles(new[] { __2 }, Encyclopedia.WeaponLookup, null, true);
             ApplyStation(__2, Encyclopedia.WeaponLookup);
         }
 
@@ -200,10 +221,104 @@ namespace PhantasmsArsenal
             Dictionary<string, int> byMount = null)
         {
             if (!manager || manager.hardpointSets == null) return 0;
-            int additions = 0;
+            int additions = ApplyMissiles(manager.hardpointSets, mounts, byMount);
             foreach (var station in manager.hardpointSets)
                 additions += ApplyStation(station, mounts, byMount);
             return additions;
+        }
+
+        // Match by vanilla WeaponInfo so renamed and third-party racks also qualify.
+        // Use a secondary family only when the whole aircraft lacks the primary one.
+        private static readonly string[] AirDonors = { "AAM1_single", "AAM2_single", "AAM3_single", "IRMS1_double" };
+        private static readonly string[] StrikeDonors = { "BallisticMissile1_single", "AGM_heavy_single", "bomb_500_single",
+            "bomb_500_glide_single", "AShM1_single", "AShM2_single", "CruiseMissile1_internalx2", "ARM1_single" };
+        private static readonly string[] LightDonors = { "AGM1_single", "bomb_250_single", "missile_ufo_internal" };
+
+        private static bool HasStockInfo(WeaponMount option, string[] donors, Dictionary<string, WeaponMount> mounts)
+        {
+            foreach (var key in donors)
+                if (option.jsonKey == key || (option.info && mounts.TryGetValue(key, out var stock) && stock && stock.info == option.info))
+                    return true;
+            return false;
+        }
+
+        private static bool IsCombined(HardpointSet station) =>
+            station.name?.IndexOf("combined", StringComparison.OrdinalIgnoreCase) >= 0;
+
+        private static int DonorTier(WeaponMount option, Dictionary<string, WeaponMount> mounts)
+        {
+            if (!option || option.Cargo || option.turret || option.NotAllowed(true) || option.ammo < 1) return 0;
+            if (HasStockInfo(option, AirDonors, mounts))
+                return HasStockInfo(option, Mmr, mounts) ? 1 : 2;
+            if (HasStockInfo(option, StrikeDonors, mounts))
+                return HasStockInfo(option, Piledriver, mounts) ? 3 : 4;
+            if (HasStockInfo(option, LightDonors, mounts)) return 5;
+            // Some packs clone both the mount and its info but retain the stock family in the key.
+            var key = option.jsonKey;
+            if (key == null || key.StartsWith("CB_", StringComparison.Ordinal)) return 0;
+            if (key.Contains("_AAM1_")) return 1;
+            if (key.Contains("_BallisticMissile1_single")) return 3;
+            if (key.Contains("_AGM_heavy_") || key.Contains("_bomb_500_") || key.Contains("_AShM2_")) return 4;
+            return 0;
+        }
+
+        private static readonly string[] Mmr = { "AAM1_single" };
+        private static readonly string[] Piledriver = { "BallisticMissile1_single" };
+        private static readonly string[] ExternalAir = { null, "QAAM_Single", "QAAM_Twin", "QAAM_Triple" };
+        private static readonly string[] InternalAir = { null, "QAAM_InternalSingle", "QAAM_InternalTwin", "QAAM_InternalTriple" };
+
+        private static int AddOption(HardpointSet station, string key, Dictionary<string, WeaponMount> mounts,
+            Dictionary<string, int> counts)
+        {
+            if (!mounts.TryGetValue(key, out var mount) || !mount || !mount.prefab ||
+                station.weaponOptions.Exists(o => o && o.jsonKey == key)) return 0;
+            station.weaponOptions.Add(mount);
+            if (counts != null)
+            {
+                counts.TryGetValue(key, out int count);
+                counts[key] = count + 1;
+            }
+            return 1;
+        }
+
+        private static int ApplyMissiles(HardpointSet[] stations, Dictionary<string, WeaponMount> mounts,
+            Dictionary<string, int> counts, bool primaryOnly = false)
+        {
+            if (mounts == null) return 0;
+            int bestAir = primaryOnly ? 1 : 9, bestStrike = primaryOnly ? 1 : 9;
+            var candidates = new List<(HardpointSet station, WeaponMount donor, int air, int strike)>();
+            foreach (var station in stations)
+            {
+                if (station?.weaponOptions == null) continue;
+                bool combined = IsCombined(station);
+                foreach (var donor in station.weaponOptions)
+                {
+                    int tier = DonorTier(donor, mounts);
+                    if (tier == 0) continue;
+                    int air = tier <= 2 ? tier : 3;
+                    int strike = combined ? 10 : tier == 3 ? 1 : tier == 4 ? 2 : tier == 5 ? 3 : 4;
+                    bestAir = Math.Min(bestAir, air);
+                    bestStrike = Math.Min(bestStrike, strike);
+                    candidates.Add((station, donor, air, strike));
+                }
+            }
+            int added = 0;
+            foreach (var c in candidates)
+            {
+                bool bay = c.donor.missileBay;
+                if (c.air == bestAir)
+                {
+                    int count = c.air <= 2 ? Math.Min(3, c.donor.ammo) : 1;
+                    added += AddOption(c.station, (bay ? InternalAir : ExternalAir)[count], mounts, counts);
+                }
+                if (c.strike == bestStrike)
+                {
+                    string key = !bay ? "MPBM_Single" : c.strike == 1 && c.donor.ammo >= 2
+                        ? "MPBM_InternalTwin" : "MPBM_InternalSingle";
+                    added += AddOption(c.station, key, mounts, counts);
+                }
+            }
+            return added;
         }
 
         private static bool MatchesDonor(string key, string donor)

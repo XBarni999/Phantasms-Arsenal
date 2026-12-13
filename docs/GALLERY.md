@@ -2,6 +2,23 @@
 
 Renders of the editable prefabs and source models in the combined pack.
 
+## MPBM and QAAM
+
+### MPBM
+
+![MPBM model with charcoal panels, yellow band and red tip](images/mpbm.png)
+
+### QAAM
+
+![QAAM model with white enamel fins](images/qaam.png)
+
+### MPBM exhaust
+
+Unity Editor previews of the two flame stages, shown without the in-game smoke trail.
+
+![MPBM boost flame](images/mpbm-boost.png)
+![MPBM cruise flame](images/mpbm-cruise.png)
+
 ## HAVE DASH II
 
 ![HAVE DASH II model render](images/have-dash-ii.png)
