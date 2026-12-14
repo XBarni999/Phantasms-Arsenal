@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.18 — Poseidon and Apex launcher overhaul
+
+- Rebuilt the R-460 Poseidon model and textures. Added a smoky launch plume and a heat trail that responds to flight speed.
+- Replaced the TEL rack with two round tubes. The cover on the firing tube ejects at launch and returns upon rearming.
+- Reworked the Apex-6 airframe, paneling and markings. Painted the turbine blades onto the existing intake disk.
+- Rebuilt the six-rail Apex-6 and four-rail Apex-8 ground racks.
+- Switched launcher visuals to the game's weapon-station updates and reduced redundant exhaust rendering updates.
+- Verified the packaged assets and tested simulated ammunition changes, including partial reloads. Live launch and multiplayer behavior remain unverified.
+
+
 ## 1.1.17 — MPBM & QAAM
 
 Two Ace Combat Zero–inspired additions for Nuclear Option, with original models and textures.

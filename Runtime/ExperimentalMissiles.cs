@@ -103,7 +103,14 @@ namespace PhantasmsArsenal
 
         private static void AttachExhaust(Missile __instance)
         {
-            if (IsWeapon(__instance, BurstWeapon) && !__instance.GetComponent<BurstExhaust>())
+            var name = __instance.GetWeaponInfo()?.name;
+            if (name == "WI_R460_Poseidon" || name == "WI_R460_Poseidon_Nuclear" || name == "WI_R460_Poseidon_TEL")
+            {
+                if (!__instance.GetComponent<PoseidonExhaust>())
+                    __instance.gameObject.AddComponent<PoseidonExhaust>().Bind(__instance);
+                return;
+            }
+            if (name == BurstWeapon && !__instance.GetComponent<BurstExhaust>())
                 __instance.gameObject.AddComponent<BurstExhaust>().Bind(__instance);
         }
 

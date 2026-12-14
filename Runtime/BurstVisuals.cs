@@ -65,6 +65,120 @@ namespace PhantasmsArsenal
 
     }
 
+    internal sealed class PoseidonExhaust : MonoBehaviour
+    {
+        private static readonly int Launch = Shader.PropertyToID("_Launch");
+        private static readonly int Flow = Shader.PropertyToID("_Flow");
+        private float motion, phaseTime;
+        private ParticleSystemRenderer boostRenderer;
+        private MaterialPropertyBlock properties;
+        private ParticleSystem jet, booster, smoke;
+        private ParticleSystemRenderer jetRenderer;
+        private Missile owner;
+        private Vector3 previous;
+        private float ignition;
+        private bool started, continuous, hasBooster;
+
+        internal void Bind(Missile missile)
+        {
+            properties = new MaterialPropertyBlock();
+            owner = missile;
+            foreach (var ps in GetComponentsInChildren<ParticleSystem>(true))
+            {
+                if (ps.name == "FireParticlesJetStart" && ps.transform.parent == transform)
+                {
+                    jet = ps;
+                    jetRenderer = ps.GetComponent<ParticleSystemRenderer>();
+                }
+                if (ps.name == "fireParticles") booster = ps;
+            }
+            hasBooster = booster != null;
+            if (hasBooster) boostRenderer = booster.GetComponent<ParticleSystemRenderer>();
+        }
+
+        private void LateUpdate()
+        {
+            if (!owner || owner.disabled || !jet || Time.deltaTime <= 0) return;
+            if (booster && !booster.transform.IsChildOf(transform)) booster = null;
+            bool boosting = booster && booster.isPlaying;
+            if (!started && !boosting && booster) return;
+            if (!boosting && !jet.isPlaying) { continuous = false; return; }
+            if (!started) { started = true; ignition = Time.time; }
+            float elapsed = Time.time - ignition;
+            float flare = hasBooster ? 0 : 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.24f, 1.32f, elapsed));
+            motion = Mathf.Lerp(motion, Mathf.Clamp01(owner.speed / 360f), 1-Mathf.Exp(-8*Time.deltaTime));
+            phaseTime += Time.deltaTime * (.6f + 1.28f*motion);
+            var flow = new Vector4(motion,phaseTime,0,0);
+            if (boosting && boostRenderer)
+            {
+                boostRenderer.GetPropertyBlock(properties);
+                properties.SetVector(Flow,flow);
+                boostRenderer.SetPropertyBlock(properties);
+            }
+            if (jet.isPlaying && jetRenderer.isVisible)
+            {
+                jetRenderer.GetPropertyBlock(properties);
+                properties.SetVector(Flow,flow);
+                properties.SetFloat(Launch, flare);
+                jetRenderer.SetPropertyBlock(properties);
+            }
+            if (!boosting && flare <= 0)
+            {
+                ReleaseSmoke();
+                return;
+            }
+
+            if (!smoke) smoke = BurstVisuals.Emitter(Datum.origin,"Poseidon launch smoke",360);
+            if (!smoke) return;
+            var nozzle = boosting ? booster.transform : jet.transform;
+            Vector3 point = smoke.transform.InverseTransformPoint(nozzle.position);
+            if (!continuous)
+            {
+                previous = point;
+                if (boosting)
+                {
+                    for (int i = 0; i < 14; ++i)
+                    {
+                        float a = i * 2.4f;
+                        smoke.Emit(new ParticleSystem.EmitParams {
+                            position = point,
+                            velocity = new Vector3(Mathf.Sin(a), .25f, Mathf.Cos(a)) * (2 + i % 4),
+                            startLifetime = 2.8f,
+                            startSize = 10 + i % 5,
+                            startColor = new Color(.68f,.60f,.51f,.46f)
+                        },1);
+                    }
+                }
+            }
+            int steps = Mathf.Clamp(Mathf.CeilToInt(Vector3.Distance(point,previous)/1.7f),1,32);
+            Vector3 drift = -transform.forward * 5;
+            for (int i=1; i<=steps; i++)
+            {
+                float phase = elapsed*19 + i*.7f;
+                float wave = Mathf.Sin(phase);
+                smoke.Emit(new ParticleSystem.EmitParams {
+                    position = Vector3.Lerp(previous,point,(float)i/steps),
+                    velocity = drift + new Vector3(wave,1.6f,Mathf.Cos(phase)),
+                    startLifetime = boosting ? 2.9f : 1.7f,
+                    startSize = (boosting ? 13f : 8f) * (1 + .19f*wave),
+                    startColor = new Color(.89f,.88f,.85f,boosting ? .66f : .56f*flare)
+                },1);
+            }
+            previous = point;
+            continuous = true;
+        }
+
+        private void ReleaseSmoke()
+        {
+            if (!smoke) return;
+            smoke.Stop(false,ParticleSystemStopBehavior.StopEmitting);
+            Destroy(smoke.gameObject,3f);
+            smoke = null;
+        }
+
+        private void OnDisable() => ReleaseSmoke();
+    }
+
     internal sealed class BurstExhaust : MonoBehaviour
     {
         private Missile missile;

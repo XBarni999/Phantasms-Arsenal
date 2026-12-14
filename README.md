@@ -2,7 +2,7 @@
 
 One DLL containing editable Blueprinter weapon packs and an **I-TGT GPS targeting system** for **Nuclear Option**.
 
-![MPBM and QAAM source models](docs/images/mpbm-qaam.png)
+![Updated Apex-6 ground launcher](docs/images/apex-6-launcher.png)
 
 [Download the latest release](https://github.com/XBarni999/Phantasms-Arsenal/releases/latest) · [GPS quick start](docs/ITGT-QUICKSTART.md) · [GPS planning guide](docs/ITGT-GUIDE.md) · [Weapon gallery](docs/GALLERY.md) · [Editing guide](docs/EDITING.md)
 
@@ -49,7 +49,7 @@ Each missile costs $1.335 million. Compatible Scythe stations, including the F-2
 
 Use the conventional aircraft missile against ships. It is an air-launched cruise missile with a configured maximum launch range of 200 km; practical reach depends on the launch conditions. The nuclear aircraft variant replaces the conventional warhead with a 1.5-kiloton nuclear warhead for concentrated targets. Both aircraft variants share the same exterior.
 
-The TEL variant is launched from a ground vehicle and uses a detachable booster before cruise flight. Its configured engagement range is 108 km. The TEL runtime keeps its automatic target selection focused on ships. The ground launcher and aircraft variants are separate loadout options. Conventional R-460 rounds cost $1.2 million each on both launch platforms.
+The TEL variant is launched from a ground vehicle and uses a detachable booster before cruise flight. Its configured engagement range is 108 km. The TEL runtime keeps its automatic target selection focused on ships. The ground launcher and aircraft variants are separate loadout options. Conventional R-460 rounds cost $1.2 million each on both launch platforms. The R-460 has a new model and textures, with launch flame and smoke followed by a speed-responsive heat trail. The TEL has two round tubes. The cover on the firing tube ejects at launch and returns after rearming.
 
 ### HSM-290 Killjoy — heavy ballistic strike
 
@@ -75,7 +75,7 @@ Killjoy is a heavy air-launched aeroballistic missile for long-range surface str
 
 Apex-6 is a low-altitude jet attack drone with a 38 kg shaped-charge/HE warhead. Apex-8 carries a 68 kg shaped-charge/HE warhead and has a flight-speed limit of 890 km/h in Arsenal. Apex-6 costs $300,000 per drone and Apex-8 costs $550,000. Select a surface target before launch; these are expendable attack weapons rather than reusable aircraft under player control.
 
-Cargo pallets carry eight Apex-6 or four Apex-8 drones. After a ramp drop, they wait seven seconds for separation, then launch their drones at 0.8-second intervals. Pallets require the corresponding compatible cargo mount; aircraft rails and the TEL use their own mounting operations.
+The redesigned Apex-6 has a rounded airframe, new panel markings and painted turbine blades. The ground launchers use a six-rail rack for Apex-6 and a four-rail rack for Apex-8. Both update the visible drones when the game reports ammunition changes. Cargo pallets carry eight Apex-6 or four Apex-8 drones. After a ramp drop, they wait seven seconds for separation, then launch their drones at 0.8-second intervals. Pallets require the corresponding compatible cargo mount; aircraft rails and the TEL use their own mounting operations.
 
 ### AGM-180 Blackout — temporarily suppress air defenses
 

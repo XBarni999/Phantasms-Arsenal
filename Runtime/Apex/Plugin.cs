@@ -17,8 +17,8 @@ namespace Apex6AmmoVisuals
         private void Awake()
         {
             harmony = new Harmony("ua.ncmod.apex6.ammo-visuals");
-            harmony.Patch(AccessTools.Method(typeof(MissileLauncher), "OnEnable"),
-                postfix: new HarmonyMethod(typeof(Plugin), nameof(Attach)));
+            harmony.Patch(AccessTools.Method(typeof(Weapon), nameof(Weapon.SetWeaponStation)),
+                postfix: new HarmonyMethod(typeof(Plugin), nameof(StationAssigned)));
             harmony.Patch(AccessTools.Method(typeof(Missile), "CalcRange"),
                 postfix: new HarmonyMethod(typeof(Plugin), nameof(LimitRange)));
             harmony.Patch(AccessTools.Method(typeof(Missile), "StartMissile"),
@@ -27,8 +27,14 @@ namespace Apex6AmmoVisuals
                 prefix: new HarmonyMethod(typeof(Plugin), nameof(LimitApex8Speed)));
             PalletHooks.Install(harmony);
             // Also cover a launcher already loaded when the plugin is enabled.
-            foreach (var launcher in FindObjectsOfType<MissileLauncher>()) Attach(launcher);
-            Logger.LogInfo("Apex-6 six-rail ammunition visuals enabled.");
+            foreach (var launcher in FindObjectsOfType<MissileLauncher>())
+            {
+                var unit = launcher.GetComponentInParent<GroundVehicle>();
+                if (!unit || unit.weaponStations == null) continue;
+                foreach (var station in unit.weaponStations)
+                    if (station.Weapons.Contains(launcher)) Attach(launcher, station);
+            }
+            Logger.LogInfo("Apex and Poseidon station visuals enabled.");
         }
         private static bool IsDroneInfo(WeaponInfo info) => info != null &&
             (info.name == "WI_Apex6_Air" || info.name == "WI_Apex6_Ground" ||
@@ -67,52 +73,117 @@ namespace Apex6AmmoVisuals
             yield return new WaitForSeconds(0.2f);
             if (animation != null) animation.Play();
         }
-        private static void Attach(MissileLauncher __instance)
+        private static void StationAssigned(Weapon __instance, WeaponStation __0)
+        {
+            if (__instance is MissileLauncher launcher) Attach(launcher, __0);
+        }
+        private static void Attach(MissileLauncher __instance, WeaponStation station)
         {
             if (__instance == null || __instance.missile == null ||
-                (__instance.missile.jsonKey != "Apex6_Ground" && __instance.missile.jsonKey != "Apex8_Ground")) return;
+                (__instance.missile.jsonKey != "Apex6_Ground" && __instance.missile.jsonKey != "Apex8_Ground" &&
+                 __instance.missile.jsonKey != "R_460_Poseidon_TEL")) return;
             var view = __instance.GetComponent<RailAmmoView>();
             if (view == null) view = __instance.gameObject.AddComponent<RailAmmoView>();
-            view.Bind(__instance);
+            view.Bind(__instance, station);
         }
         private void OnDestroy() { harmony?.UnpatchSelf(); }
     }
 
-    // Read-only rendering adapter: native ammo and next launch cell are authoritative,
-    // including clients receiving RpcSyncAmmoCount and partial rearming.
+    // Visual-only. Never write to the station, the ammo counter or its cell index.
     public sealed class RailAmmoView : MonoBehaviour
     {
         private static readonly FieldInfo Cell = AccessTools.Field(typeof(MissileLauncher), "currentCell");
         private MissileLauncher launcher;
+        private WeaponStation station;
         private GameObject[] models;
-        public void Bind(MissileLauncher value)
+        private bool caps;
+        private int previousAmmo, previousCell, lastNativeCell;
+
+        public void Bind(MissileLauncher value, WeaponStation assigned)
         {
+            if (launcher == value && station == assigned) return;
+            OnDisable();
+            station = null;
+            if (assigned == null) return;
             launcher = value;
-            models = new GameObject[value.missile.jsonKey == "Apex8_Ground" ? 4 : 6];
-            var unit = launcher.GetComponentInParent<GroundVehicle>();
-            if (unit == null) { enabled = false; return; }
+            var unit = value.GetComponentInParent<GroundVehicle>();
+            if (!unit || Cell == null) return;
+            string key = value.missile.jsonKey;
+            caps = key == "R_460_Poseidon_TEL";
+            models = new GameObject[caps ? 2 : key == "Apex8_Ground" ? 4 : 6];
+            string prefix = caps ? "PodCap_" : "LoadedDrone_";
             foreach (var t in unit.GetComponentsInChildren<Transform>(true))
             {
-                const string prefix = "LoadedDrone_";
-                int index;
-                if (t.name.StartsWith(prefix, StringComparison.Ordinal) &&
-                    int.TryParse(t.name.Substring(prefix.Length), out index) && index >= 1 && index <= models.Length)
+                string name = t.name;
+                if (name.StartsWith(prefix, StringComparison.Ordinal) &&
+                    int.TryParse(name.Substring(prefix.Length), out int index) && index >= 1 && index <= models.Length)
                     models[index - 1] = t.gameObject;
             }
-            enabled = true;
-            LateUpdate();
+            station = assigned;
+            if (isActiveAndEnabled) Subscribe();
         }
-        private void LateUpdate()
+
+        private void OnEnable() => Subscribe();
+        private void Subscribe()
         {
-            if (launcher == null || Cell == null) return;
+            if (station == null) return;
+            previousAmmo = -1;
+            station.OnUpdated += Refresh;
+            Refresh();
+        }
+
+        private void Refresh()
+        {
+            if (!launcher) return;
             int count = models.Length;
-            int next = ((int)Cell.GetValue(launcher) % count + count) % count;
-            int ammo = Mathf.Clamp(launcher.ammo, 0, count);
+            // RpcSyncAmmoCount changes the station only. A shared station's
+            // aggregate count cannot describe a single launcher.
+            bool single = station != null && station.Weapons.Count == 1 && station.FullAmmo == count;
+            int ammo = Mathf.Clamp(single ? station.Ammo : launcher.ammo, 0, count);
+            int native = ((int)Cell.GetValue(launcher) % count + count) % count;
+            if (ammo == previousAmmo && native == lastNativeCell) return;
+            int next = native;
+            if (single && native == lastNativeCell && previousAmmo >= 0)
+                next = (previousCell + Mathf.Max(0, previousAmmo - ammo)) % count;
+            if (caps && previousAmmo == ammo + 1)
+            {
+                int fired = (next + count - 1) % count;
+                var cap = models[fired];
+                if (cap && cap.activeInHierarchy)
+                    StartCoroutine(Toss(cap, fired == 0 ? -1 : 1));
+            }
+            previousCell = next;
+            lastNativeCell = native;
+            previousAmmo = ammo;
             for (int i = 0; i < count; i++)
             {
                 bool loaded = (i - next + count) % count < ammo;
-                if (models[i] != null && models[i].activeSelf != loaded) models[i].SetActive(loaded);
+                if (models[i] && models[i].activeSelf != loaded) models[i].SetActive(loaded);
             }
+        }
+
+        private IEnumerator Toss(GameObject source, int side)
+        {
+            // Use the floating origin so a world shift cannot separate the effect from the vehicle.
+            var cap = Instantiate(source, Datum.origin, true);
+            Destroy(cap, 1.65f);
+            var tr = cap.transform;
+            var start = tr.localPosition;
+            var rotation = tr.localRotation;
+            var travel = rotation * new Vector3(side * 4f, 3f, 5f);
+            for (float t = 0; cap && t < 1.6f; t += Time.deltaTime)
+            {
+                tr.localPosition = start + travel * t + Vector3.down * (6f * t * t);
+                tr.localRotation = rotation * Quaternion.Euler(420f*t, side*310f*t, 90f*t);
+                yield return null;
+            }
+            if (cap) Destroy(cap);
+        }
+
+        private void OnDisable()
+        {
+            if (station != null) station.OnUpdated -= Refresh;
+            StopAllCoroutines();
         }
     }
 }

@@ -29,14 +29,17 @@ Unity Editor previews of the two flame stages, shown without the in-game smoke t
 The conventional and nuclear aircraft variants share the same exterior, shown once below.
 
 ![Poseidon aircraft variants](images/poseidon.png)
-![Poseidon TEL missile](images/poseidon-tel.png)
+![R-460 round launch tubes with their covers seated](images/poseidon-launcher.png)
 
 ## HSM-290 Killjoy
 ![Killjoy conventional](images/killjoy-he.png)
 ![Killjoy nuclear](images/killjoy-nuclear.png)
 
 ## Apex
-![Apex ground drone](images/apex-6.png)
+![Redesigned Apex-6](images/apex-6.png)
+![Painted turbine blades inside the Apex-6 intake](images/apex-6-intake.png)
+![Six-drone Apex-6 ground rack](images/apex-6-launcher.png)
+![Four-drone Apex-8 ground rack](images/apex-8-launcher.png)
 ![Apex-8 air-launched drone](images/apex-8.png)
 ![Apex-8 plan view and maintenance markings](images/apex-8-top.png)
 ![Apex-8 TEL variant with corrected intake and nozzle materials](images/apex-8-ground.png)
