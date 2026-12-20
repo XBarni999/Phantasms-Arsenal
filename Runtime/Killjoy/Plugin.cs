@@ -153,12 +153,14 @@ namespace Kinzhal
             int count = manager.hardpointSets.Length;
             void Pad(NuclearOption.SavedMission.Loadout loadout)
             {
-                if (loadout?.weapons?.Count == count - 1) loadout.weapons.Add(null);
+                if (loadout?.mounts?.Count == count - 1)
+                    loadout.mounts.Add(NuclearOption.SavedMission.Loadout.Mount.Empty);
             }
 
-            var defaults = aircraft.definition.aircraftParameters?.loadouts;
-            if (defaults != null)
-                foreach (var loadout in defaults) Pad(loadout);
+            var parameters = aircraft.definition.aircraftParameters;
+            Pad(parameters?.DefaultPlayerLoadout);
+            if (parameters?.StandardLoadouts != null)
+                foreach (var entry in parameters.StandardLoadouts) Pad(entry?.loadout);
             Pad(aircraft.loadout);
         }
         private static void AddCentralPylon(Aircraft aircraft,WeaponManager manager,IEnumerable<WeaponMount> mounts)

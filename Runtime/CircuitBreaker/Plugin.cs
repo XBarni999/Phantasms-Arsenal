@@ -95,9 +95,9 @@ namespace CircuitBreaker
         static bool ServerStep(Missile __instance)=>!Is(__instance,"WI_ZhdanMine")&&(!Is(__instance,"WI_LocustMine")||!(__instance.GetComponent<LocustMine>()?.Grounded??false));
         static bool Unguided(Missile __instance){
             if(Mine(__instance))return false;
-            if(Dispenser(__instance)&&__instance.rb&&__instance.rb.velocity.sqrMagnitude>1){
+            if(Dispenser(__instance)&&__instance.rb&&__instance.rb.linearVelocity.sqrMagnitude>1){
                 // Passive tail stabilization: align the nose with air velocity, retaining gravity/CCIP.
-                __instance.SetAimpoint(__instance.GlobalPosition()+__instance.rb.velocity.normalized*1000,Vector3.zero);
+                __instance.SetAimpoint(__instance.GlobalPosition()+__instance.rb.linearVelocity.normalized*1000,Vector3.zero);
             }
             return true;
         }
@@ -121,7 +121,8 @@ namespace CircuitBreaker
             if(owner==Datalink.LocalAircraft&&Time.time>=nextTargetNotice){nextTargetNotice=Time.time+3;var report=SceneSingleton<AircraftActionsReport>.i;if(report)report.ReportText("Blackout: select an enemy ship, ground radar or SAM.",3);}
             return false;
         }
-        static void EclipseDispenserMount(Aircraft aircraft,WeaponMount weaponMount,GameObject __result){
+        static void EclipseDispenserMount(Aircraft aircraft,NuclearOption.SavedMission.Loadout.Mount __1,GameObject __result){
+            var weaponMount = __1.WeaponMount;
             if(!aircraft||!aircraft.definition||aircraft.definition.jsonKey!="Aryx_Interceptor1"||!weaponMount||!weaponMount.info||!__result)return;
             string key=weaponMount.info.name;
             if(key!="WI_Locust"&&key!="WI_LawnChair")return;

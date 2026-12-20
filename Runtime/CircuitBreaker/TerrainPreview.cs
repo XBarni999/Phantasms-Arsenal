@@ -12,7 +12,7 @@ namespace CircuitBreaker
             Vector3 origin=missile.transform.position;float speed=Mathf.Max(missile.speed,100);
             float horizon=Mathf.Clamp(speed*6,600,2400),best=float.NegativeInfinity;
             int mask=PhysicsLayers.StaticsMask|PhysicsLayers.ExclusionZonesMask;
-            Vector3 motion=missile.rb.velocity;motion.y=0;motion=motion.sqrMagnitude>1?motion.normalized:course;
+            Vector3 motion=missile.rb.linearVelocity;motion.y=0;motion=motion.sqrMagnitude>1?motion.normalized:course;
             foreach(var direction in new[]{course,motion}){
                 for(int i=0;i<=12;i++){
                     float distance=horizon*i/12;Vector3 sample=origin+direction*distance;

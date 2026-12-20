@@ -43,7 +43,7 @@ MonoBehaviour:
   gravMult: 1
   pierceDamage: 250
   blastDamage: 38
-  weaponIcon: {fileID: 21300000, guid: 404037cbcb409f146985045f9eefdee8, type: 2}
+  weaponIcon: {fileID: 21300000, guid: 7cf4d3e19c41037429cc16fc7e26ba1c, type: 2}
   armorTierEffectiveness: 9
   airburstHeight: 0
   visibilityWhenFired: 0

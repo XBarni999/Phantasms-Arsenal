@@ -49,10 +49,13 @@ namespace PhantasmsArsenal
             renderer.maxParticleSize = 1.8f;
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             renderer.receiveShadows = false;
-            var gradient = new Gradient();
-            gradient.SetKeys(new[] {
+            var gradient = new Gradient
+            {
+                colorKeys = new[] {
                 new GradientColorKey(Color.white,0),new GradientColorKey(new Color(.67f,.7f,.74f),1)
-            }, new[] { new GradientAlphaKey(1,0),new GradientAlphaKey(.72f,.33f),new GradientAlphaKey(0,1) });
+                },
+                alphaKeys = new[] { new GradientAlphaKey(1,0),new GradientAlphaKey(.72f,.33f),new GradientAlphaKey(0,1) }
+            };
             var color = ps.colorOverLifetime; color.enabled = true; color.color = gradient;
             var size = ps.sizeOverLifetime;
             size.enabled = true;

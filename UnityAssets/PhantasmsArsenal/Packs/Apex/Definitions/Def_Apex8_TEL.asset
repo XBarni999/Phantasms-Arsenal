@@ -32,9 +32,9 @@ MonoBehaviour:
   visibleRange: 6000
   iconRange: 0
   radarSize: 1
-  friendlyIcon: {fileID: 21300000, guid: 04e486325eb91054bafc28296d0c4b0f, type: 2}
-  hostileIcon: {fileID: 21300000, guid: fc23d7f86816fd148825e05443ee17cf, type: 2}
-  mapIcon: {fileID: 21300000, guid: 6bc442bd42d37654594f5a36278d97a7, type: 2}
+  friendlyIcon: {fileID: 21300000, guid: 30adb7155a72a264e8d4ec49668ff210, type: 2}
+  hostileIcon: {fileID: 21300000, guid: 1382505fb11d804478090d84e4237c70, type: 2}
+  mapIcon: {fileID: 21300000, guid: 59416a241b9736747a16c96cdf5d32cb, type: 2}
   mapOrient: 1
   IsObstacle: 1
   iconSize: 1

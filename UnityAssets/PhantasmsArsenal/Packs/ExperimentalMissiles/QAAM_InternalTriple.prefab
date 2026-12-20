@@ -98,9 +98,9 @@ AudioSource:
   m_GameObject: {fileID: 3354864850245782068}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 24300000, guid: 8bb1026d7296f2447834281d0d402678,
+  OutputAudioMixerGroup: {fileID: 24300000, guid: 3cbbea33bdc37da40a7ef783addc01ba,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: 74150cc222e95fe41a1b01b974c8e512, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 4801fd630c0d96c4095c75f6f30edb38, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.303
   m_Pitch: 1
@@ -209,7 +209,7 @@ MonoBehaviour:
   railLength: 1
   railSpeed: 4
   railDelay: 0.1
-  deploySound: {fileID: 8300000, guid: 4be4517c48947db43a36727ff669e643, type: 3}
+  deploySound: {fileID: 8300000, guid: 891578c6ab5ab6143acd99be4c874524, type: 3}
   deployParticles: {fileID: 0}
   deployVolume: 0.5
   doorOpenDuration: 0.5
@@ -316,9 +316,9 @@ AudioSource:
   m_GameObject: {fileID: 4685734366460173033}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 24300000, guid: 8bb1026d7296f2447834281d0d402678,
+  OutputAudioMixerGroup: {fileID: 24300000, guid: 3cbbea33bdc37da40a7ef783addc01ba,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: 74150cc222e95fe41a1b01b974c8e512, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 4801fd630c0d96c4095c75f6f30edb38, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.303
   m_Pitch: 1
@@ -427,7 +427,7 @@ MonoBehaviour:
   railLength: 1
   railSpeed: 4
   railDelay: 0.1
-  deploySound: {fileID: 8300000, guid: 4be4517c48947db43a36727ff669e643, type: 3}
+  deploySound: {fileID: 8300000, guid: 891578c6ab5ab6143acd99be4c874524, type: 3}
   deployParticles: {fileID: 0}
   deployVolume: 0.5
   doorOpenDuration: 0.5
@@ -590,9 +590,9 @@ AudioSource:
   m_GameObject: {fileID: 6841109175139855011}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 24300000, guid: 8bb1026d7296f2447834281d0d402678,
+  OutputAudioMixerGroup: {fileID: 24300000, guid: 3cbbea33bdc37da40a7ef783addc01ba,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: 74150cc222e95fe41a1b01b974c8e512, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 4801fd630c0d96c4095c75f6f30edb38, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.303
   m_Pitch: 1
@@ -701,7 +701,7 @@ MonoBehaviour:
   railLength: 1
   railSpeed: 4
   railDelay: 0.1
-  deploySound: {fileID: 8300000, guid: 4be4517c48947db43a36727ff669e643, type: 3}
+  deploySound: {fileID: 8300000, guid: 891578c6ab5ab6143acd99be4c874524, type: 3}
   deployParticles: {fileID: 0}
   deployVolume: 0.5
   doorOpenDuration: 0.5

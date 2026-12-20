@@ -49,10 +49,12 @@ Runtime C# belongs under the repository's `Runtime` folders. Gameplay scripts ar
 
 ## Build
 
+For the Nuclear Option 0.35 port, use Blueprinter 2.2.0 or later with the matching Unity 6 editor. The local 0.35.1 project uses Unity 6000.3.28f1. Import the game assemblies and assets into that project, refresh operation references, and build `_donotship` before building Arsenal. Keep the `PhantasmsArsenal` folder and its `.meta` files together.
+
 1. Save the edited assets.
 2. Open Blueprinter's standard Mod Builder and select `PhantasmsArsenal`.
 3. Use display name `Phantasm's Arsenal` and version `1.0.0`, then copy the output into the repository's `Bundles` folder.
-4. Run `dotnet build Runtime/Arsenal.csproj -c Release`, setting game and Blueprinter reference paths for your installation.
+4. Run `dotnet build Runtime/Arsenal.csproj -c Release`. Set both `GameDir` and `BlueprinterProject` when overriding local paths. The project takes `Assembly-CSharp.dll` from the Blueprinter editor and the other managed dependencies from the game installation, so both need to target the same game version.
 5. Install `Runtime/bin/Release/net472/Phantasms-Arsenal.dll`, restart the game, and test the changed weapon in a mission.
 
 When updating the repository after editing in Unity, copy the mod folder together with its `.meta` files into `UnityAssets/PhantasmsArsenal`.

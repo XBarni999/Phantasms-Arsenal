@@ -17,7 +17,7 @@ namespace CircuitBreaker
         public bool CheckImpact(){
             if(!missile||!missile.LocalSim||missile.disabled||missile.timeSinceSpawn<2||!missile.rb)return false;
             if(transform.position.y<Datum.LocalSeaY){missile.Arm();missile.Detonate(Vector3.up,false,false);return true;}
-            Vector3 velocity=missile.rb.velocity;
+            Vector3 velocity=missile.rb.linearVelocity;
             if(velocity.sqrMagnitude<25){
                 if(missile.timeSinceSpawn>3&&Physics.Raycast(transform.position,Vector3.down,out var restingSurface,3,PhysicsLayers.StaticsMask|PhysicsLayers.ShipsMask,QueryTriggerInteraction.Ignore)){missile.Arm();missile.Detonate(restingSurface.normal,false,true);return true;}
                 return false;
@@ -82,14 +82,14 @@ namespace CircuitBreaker
                 missile.Detonate(Vector3.up, false, false);
                 return;
             }
-            if(spent){missile.SetAimpoint(point,target?target.rb?.velocity??Vector3.zero:Vector3.zero);return;}
+            if(spent){missile.SetAimpoint(point,target?target.rb?.linearVelocity??Vector3.zero:Vector3.zero);return;}
             var desired = active || delta.sqrMagnitude <= OrbitRadius * OrbitRadius ? OrbitWaypoint(delta) : point;
             altitude.SetValue(seeker,35f);
             trim.SetValue(seeker,0f);
             var waypoint=seeker.TerrainWaypoint(desired);Vector3 raw=waypoint-missile.GlobalPosition();Vector3 toWaypoint=raw;toWaypoint.y=0;
             if(toWaypoint.magnitude<600){Vector3 forward=desired-missile.GlobalPosition();forward.y=0;if(forward.sqrMagnitude<1)forward=transform.forward;toWaypoint=forward.normalized*1200;waypoint=missile.GlobalPosition()+toWaypoint;waypoint.y=missile.GlobalPosition().y+raw.y;}
             float slope=terrain.Slope(missile,toWaypoint.normalized,raw.y/toWaypoint.magnitude);
-            if(!pitchInitialized){Vector3 velocity=missile.rb.velocity;pitch=Mathf.Atan2(velocity.y,new Vector2(velocity.x,velocity.z).magnitude)*Mathf.Rad2Deg;pitch=Mathf.Clamp(pitch,-Plugin.DescentAngle.Value,25);pitchInitialized=true;lastGuide=Time.time;}
+            if(!pitchInitialized){Vector3 velocity=missile.rb.linearVelocity;pitch=Mathf.Atan2(velocity.y,new Vector2(velocity.x,velocity.z).magnitude)*Mathf.Rad2Deg;pitch=Mathf.Clamp(pitch,-Plugin.DescentAngle.Value,25);pitchInitialized=true;lastGuide=Time.time;}
             float dt=Mathf.Clamp(Time.time-lastGuide,0,.1f);lastGuide=Time.time;
             pitch=DescentProfile.ApproachPitch(pitch,slope,Plugin.DescentAngle.Value,dt);
             waypoint.y=missile.GlobalPosition().y+toWaypoint.magnitude*Mathf.Tan(pitch*Mathf.Deg2Rad);

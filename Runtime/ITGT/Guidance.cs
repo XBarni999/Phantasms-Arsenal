@@ -89,7 +89,7 @@ namespace PhantasmsArsenal.ITGT
                 (target.GlobalPosition() - flight.Missile.GlobalPosition()).sqrMagnitude > distance * distance ||
                 !target.LineOfSight(flight.transform.position, 1000)) return false;
             flight.Missile.SetTarget(target);
-            byte id = (byte)AccessTools.Field(typeof(SubmunitionDispenser), "dmgID").GetValue(__instance);
+            var id = (DamageableIndex)AccessTools.Field(typeof(SubmunitionDispenser), "damageableIndex").GetValue(__instance);
             flight.Missile.Damage(id, new DamageInfo(0, 0, 0, 1));
             Display.Trace("I-TGT cluster deployment at observed target: " + target.unitName);
             return false;
@@ -220,7 +220,7 @@ namespace PhantasmsArsenal.ITGT
             {
                 missile.UpdateRadarAlt();
                 if (missile.timeSinceSpawn > 10 && (missile.LosingGround() || missile.MissedTarget() || missile.speed < 100))
-                    missile.Detonate(missile.rb.velocity, false, false);
+                    missile.Detonate(missile.rb.linearVelocity, false, false);
                 if (!missile.IsTangible() && missile.timeSinceSpawn > 2) missile.SetTangible(true);
             }
             return false;

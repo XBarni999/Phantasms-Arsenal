@@ -22,7 +22,7 @@ namespace CircuitBreaker
                 if(Time.time-boundAt>120){Retire();return;}
                 // Model +Y is its nose: the deployed feet face -Y throughout descent.
                 missile.rb.useGravity=true;missile.rb.angularVelocity=Vector3.zero;missile.rb.MoveRotation(Quaternion.identity);
-                Vector3 v=missile.rb.velocity;v.x*=Mathf.Exp(-.35f*Time.fixedDeltaTime);v.z*=Mathf.Exp(-.35f*Time.fixedDeltaTime);v.y=Mathf.Max(v.y,-SmartMineRules.TerminalSpeed);missile.rb.velocity=v;
+                Vector3 v=missile.rb.linearVelocity;v.x*=Mathf.Exp(-.35f*Time.fixedDeltaTime);v.z*=Mathf.Exp(-.35f*Time.fixedDeltaTime);v.y=Mathf.Max(v.y,-SmartMineRules.TerminalSpeed);missile.rb.linearVelocity=v;
                 Vector3 step=transform.position-previous;
                 if(Time.time-boundAt>.1f){
                     RaycastHit? nearest=null;
@@ -48,7 +48,7 @@ namespace CircuitBreaker
         }
         void Land(Vector3 point,Vector3 normal){
             transform.SetPositionAndRotation(point+normal*.09f,Quaternion.FromToRotation(Vector3.up,normal));
-            missile.rb.velocity=Vector3.zero;missile.rb.angularVelocity=Vector3.zero;missile.rb.useGravity=false;missile.rb.isKinematic=true;
+            missile.rb.linearVelocity=Vector3.zero;missile.rb.angularVelocity=Vector3.zero;missile.rb.useGravity=false;missile.rb.isKinematic=true;
             Grounded=true;landedAt=Time.time;nextScan=landedAt+4;
         }
         void Scan(){

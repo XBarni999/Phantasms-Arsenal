@@ -125,7 +125,7 @@ The native game map uses the generated topographic background by default. **TOPO
 
 ## Installation
 
-Requires BepInEx and Blueprinter **2.0.1 or newer**. Extract the release ZIP into the game folder or replace the existing `Phantasms-Arsenal.dll` under `BepInEx/plugins/`. Keep only one copy.
+Arsenal **1.1.19** targets Nuclear Option **0.35** and requires BepInEx and Blueprinter **2.2.0 or newer**. For Nuclear Option 0.34, use [Arsenal 1.1.18](https://github.com/XBarni999/Phantasms-Arsenal/releases/tag/v1.1.18). Extract the release ZIP into the game folder or replace the existing `Phantasms-Arsenal.dll` under `BepInEx/plugins/`. Keep only one copy.
 
 Before installing, move the separate Poseidon, Killjoy, Apex and Circuit Breaker DLLs and `.nobp` files outside `BepInEx/plugins`. The Arsenal replaces them and uses their existing weapon identities and configuration IDs. Loading both copies can duplicate weapons or patches. Third-party aircraft packs remain separate dependencies for their optional carrier integrations.
 

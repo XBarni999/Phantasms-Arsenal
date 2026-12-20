@@ -32,7 +32,7 @@ namespace Kinzhal
         {
             Vector3 travel=missile.GlobalPosition()-lastCollisionPosition;
             lastCollisionPosition=missile.GlobalPosition();
-            collisionTravel=travel.magnitude<=missile.rb.velocity.magnitude*Time.fixedDeltaTime*3+10?travel:Vector3.zero;
+            collisionTravel=travel.magnitude<=missile.rb.linearVelocity.magnitude*Time.fixedDeltaTime*3+10?travel:Vector3.zero;
         }
         internal Vector3 CollisionStart(Vector3 current)=>current-collisionTravel;
         private static readonly System.Reflection.FieldInfo Reached=HarmonyLib.AccessTools.Field(typeof(Missile),"reachedOnTarget");
@@ -67,8 +67,8 @@ namespace Kinzhal
             coordinate+=targetVelocity*Time.fixedDeltaTime;
             if(Time.time>=nextTrack){nextTrack=Time.time+.25f;UpdateTrack();}
             Vector3 toTarget=coordinate-missile.GlobalPosition();
-            float speed=Mathf.Max(100,missile.rb.velocity.magnitude);
-            Vector3 velocity=missile.rb.velocity;
+            float speed=Mathf.Max(100,missile.rb.linearVelocity.magnitude);
+            Vector3 velocity=missile.rb.linearVelocity;
             Vector3 horizontal=new Vector3(toTarget.x,0,toTarget.z);
             Vector3 heading=horizontal.sqrMagnitude>1?horizontal.normalized:Vector3.ProjectOnPlane(velocity,Vector3.up).normalized;
             Vector3 desired;
@@ -122,7 +122,7 @@ namespace Kinzhal
             if(target==null||target.disabled||missile.NetworkHQ==null)return;
             if(missile.NetworkHQ.TryGetKnownPosition(target,out var position)){
                 coordinate=position;
-                targetVelocity=target.rb!=null?Vector3.ClampMagnitude(target.rb.velocity,45):Vector3.zero;
+                targetVelocity=target.rb!=null?Vector3.ClampMagnitude(target.rb.linearVelocity,45):Vector3.zero;
             }
         }
         private void Separate()
@@ -135,8 +135,8 @@ namespace Kinzhal
                 debris.name="KilljoySpentBooster";
                 foreach(var collider in debris.GetComponentsInChildren<Collider>())collider.enabled=false;
                 foreach(var animation in debris.GetComponentsInChildren<Animation>())animation.enabled=false;
-                var body=debris.AddComponent<Rigidbody>();body.mass=400;body.velocity=missile.rb.GetPointVelocity(booster.position)-transform.forward*3;body.angularVelocity=Vector3.ClampMagnitude(missile.rb.angularVelocity,.4f);body.useGravity=true;
-                body.interpolation=RigidbodyInterpolation.Interpolate;body.drag=.025f;body.angularDrag=1;body.detectCollisions=false;
+                var body=debris.AddComponent<Rigidbody>();body.mass=400;body.linearVelocity=missile.rb.GetPointVelocity(booster.position)-transform.forward*3;body.angularVelocity=Vector3.ClampMagnitude(missile.rb.angularVelocity,.4f);body.useGravity=true;
+                body.interpolation=RigidbodyInterpolation.Interpolate;body.linearDamping=.025f;body.angularDamping=1;body.detectCollisions=false;
                 Destroy(debris,25);booster.gameObject.SetActive(false);
             }
             if(missile.LocalSim)missile.rb.mass=Mathf.Max(1800,missile.rb.mass-400);

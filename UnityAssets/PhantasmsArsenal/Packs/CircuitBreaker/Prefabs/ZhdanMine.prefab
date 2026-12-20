@@ -184,7 +184,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5014842726196535515}
-  m_Mesh: {fileID: 4300000, guid: 083758676ac3dea47ad253401cef98b6, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 6466152820b7cda418420ddd64796983, type: 2}
 --- !u!23 &1029188832613142429
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -205,7 +205,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f7fce762aa35bb9498181dea82e6a877, type: 2}
+  - {fileID: 2100000, guid: 74f0e9b41cb57c64ea6dbd83316a11ea, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -406,15 +406,15 @@ MonoBehaviour:
   maxPitchSpeed: 340
   warhead:
     Armed: 0
-    airEffect: {fileID: 1709254077376921, guid: ab52753fd93fb0f469569ffaf805ff92,
+    airEffect: {fileID: 1709254077376921, guid: f56be6645b714b84d99e6581cf1f4350,
       type: 3}
-    armorEffect: {fileID: 1709254077376921, guid: 2e857d90d2405de47b74bd7bcf482d0c,
+    armorEffect: {fileID: 1709254077376921, guid: 647e2cb34904c7e4cadf432cb3959645,
       type: 3}
-    terrainEffect: {fileID: 1709254077376921, guid: ff00ec2369a9b604fab24993a6fb8ecb,
+    terrainEffect: {fileID: 1709254077376921, guid: 551dd8b9faf691747a5d5558374211e0,
       type: 3}
-    waterSurfaceEffect: {fileID: 1709254077376921, guid: 9d5a3d800275500459ee3ec4484a9d13,
+    waterSurfaceEffect: {fileID: 1709254077376921, guid: ec60849030ea12541854b6e2f57d5432,
       type: 3}
-    underwaterEffect: {fileID: 1709254077376921, guid: 9d5a3d800275500459ee3ec4484a9d13,
+    underwaterEffect: {fileID: 1709254077376921, guid: ec60849030ea12541854b6e2f57d5432,
       type: 3}
     fizzleEffect: {fileID: 0}
   blastYield: 0

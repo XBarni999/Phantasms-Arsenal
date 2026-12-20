@@ -422,15 +422,15 @@ MonoBehaviour:
   maxPitchSpeed: 340
   warhead:
     Armed: 0
-    airEffect: {fileID: 1709254077376921, guid: ab52753fd93fb0f469569ffaf805ff92,
+    airEffect: {fileID: 1709254077376921, guid: f56be6645b714b84d99e6581cf1f4350,
       type: 3}
-    armorEffect: {fileID: 1709254077376921, guid: 351ab2ac43164814487481c699a6292a,
+    armorEffect: {fileID: 1709254077376921, guid: 49cae15fdfd8fe447a12ab7be27ab82f,
       type: 3}
-    terrainEffect: {fileID: 1709254077376921, guid: af3683c8526bec0459d2360daf44c816,
+    terrainEffect: {fileID: 1709254077376921, guid: e3c2dbf6abdfb1a468736a877b7e447a,
       type: 3}
-    waterSurfaceEffect: {fileID: 1709254077376921, guid: 9d5a3d800275500459ee3ec4484a9d13,
+    waterSurfaceEffect: {fileID: 1709254077376921, guid: ec60849030ea12541854b6e2f57d5432,
       type: 3}
-    underwaterEffect: {fileID: 1709254077376921, guid: 9d5a3d800275500459ee3ec4484a9d13,
+    underwaterEffect: {fileID: 1709254077376921, guid: ec60849030ea12541854b6e2f57d5432,
       type: 3}
     fizzleEffect: {fileID: 0}
   blastYield: 350

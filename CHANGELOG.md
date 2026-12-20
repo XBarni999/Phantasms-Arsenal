@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.19 — Nuclear Option 0.35 compatibility
+
+- Rebuilt the Arsenal asset bundle in Unity 6 for Nuclear Option 0.35. The bundle contains all 68 Arsenal prefabs and resolves its stock asset references against the new game.
+- Updated aircraft loadouts, the Circuit Breaker mount hook, Apex cargo deployment, and the I-TGT designation runtime for the 0.35 API.
+- Verified startup, the I-TGT panel opening, and return from a mission to the main menu on 0.35.1. GPS-guided release and multiplayer behavior were not verified in that run.
+
+Requires BepInEx and Blueprinter 2.2.0 or newer. Extract the ZIP into the game folder or replace your existing Phantasms-Arsenal.dll under BepInEx/plugins. For Nuclear Option 0.34, use [v1.1.18](https://github.com/XBarni999/Phantasms-Arsenal/releases/tag/v1.1.18).
+
 ## 1.1.18 — Poseidon and Apex launcher overhaul
 
 - Rebuilt the R-460 Poseidon model and textures. Added a smoky launch plume and a heat trail that responds to flight speed.

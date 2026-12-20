@@ -13,25 +13,43 @@ namespace Apex6AmmoVisuals
         private static readonly List<PalletManifest> Pending = new List<PalletManifest>();
         internal static void Install(Harmony harmony)
         {
-            harmony.Patch(AccessTools.Method(typeof(MountedCargo), "Fire"),
+            harmony.Patch(AccessTools.Method(typeof(UnitCargo), nameof(UnitCargo.SpawnFromLoadout)),
+                prefix: new HarmonyMethod(typeof(PalletHooks), nameof(LoadLegacyPalletMount)));
+            harmony.Patch(AccessTools.Method(typeof(CarriedUnit), nameof(CarriedUnit.Deploy)),
                 prefix: new HarmonyMethod(typeof(PalletHooks), nameof(Capture)));
             harmony.Patch(AccessTools.Method(typeof(Spawner), "SpawnUnit"),
                 postfix: new HarmonyMethod(typeof(PalletHooks), nameof(Spawned)));
             harmony.Patch(AccessTools.Method(typeof(Container), "InitializeUnit"),
                 postfix: new HarmonyMethod(typeof(PalletHooks), nameof(Initialized)));
-            harmony.Patch(AccessTools.Method(typeof(CargoDeploymentSystem), "CargoDeploymentSystem_OnUnitLanded"),
+            harmony.Patch(AccessTools.Method(typeof(CargoDeploymentSystem), "LandSequence"),
                 prefix: new HarmonyMethod(typeof(PalletHooks), nameof(Landed)));
             harmony.Patch(AccessTools.Method(typeof(Missile), "StartMissile"),
                 postfix: new HarmonyMethod(typeof(PalletHooks), nameof(DroneVisible)));
         }
-        private static void Capture(MountedCargo __instance, Unit owner, Unit target)
+
+        private static void LoadLegacyPalletMount(UnitCargo __instance, ref NuclearOption.SavedMission.Loadout.Mount __0)
         {
-            if (!IsPallet(__instance.cargo) ||
-                owner == null || !owner.IsServer || __instance.GetAmmoLoaded() == 0) return;
+            var mount = __0.WeaponMount;
+            var key = mount?.jsonKey == "Apex6_Pallet8Mount" ? "Apex6_Pallet8" :
+                      mount?.jsonKey == "Apex8_Pallet4Mount" ? "Apex8_Pallet4" : null;
+            if (key == null) return;
+
+            // The editable mount retains its preview meshes. The live rack is
+            // populated by UnitCargo from the same pallet unit definition.
+            foreach (Transform preview in __instance.transform)
+                preview.gameObject.SetActive(false);
+            if (__0.CargoLoad?.CarriedUnits.Count > 0 || !Encyclopedia.Lookup.ContainsKey(key))
+                return;
+            __0 = new NuclearOption.SavedMission.Loadout.Mount(mount,
+                new NuclearOption.SavedMission.CargoLoad(new List<string> { key }));
+        }
+        private static void Capture(CarriedUnit __instance, Unit ___attachedUnit)
+        {
+            var owner = ___attachedUnit;
+            if (!IsPallet(__instance.GetDefinition()) || !owner || !owner.IsServer) return;
             Pending.RemoveAll(p => p.Mount == null || p.Owner == null);
             if (Pending.Exists(p => p.Mount == __instance)) return;
             var targets = new List<Unit>();
-            if (target != null) targets.Add(target);
             var aircraft = owner as Aircraft;
             if (aircraft != null && aircraft.weaponManager != null)
                 foreach (var selected in aircraft.weaponManager.GetTargetList())
@@ -47,7 +65,7 @@ namespace Apex6AmmoVisuals
             float distance = float.PositiveInfinity;
             foreach (var pending in Pending)
             {
-                if (pending.Owner != owner || pending.Mount == null || pending.Mount.cargo != unit) continue;
+                if (pending.Owner != owner || pending.Mount == null || pending.Mount.GetDefinition() != unit) continue;
                 float candidate = (pending.Mount.transform.position - spawnPosition).sqrMagnitude;
                 if (candidate < distance) { match = pending; distance = candidate; }
             }
@@ -87,12 +105,12 @@ namespace Apex6AmmoVisuals
 
     internal sealed class PalletManifest
     {
-        internal readonly MountedCargo Mount;
+        internal readonly CarriedUnit Mount;
         internal readonly Unit Owner;
         internal readonly PersistentID OwnerID;
         internal readonly Unit[] Targets;
         internal readonly GlobalPosition[] Coordinates;
-        internal PalletManifest(MountedCargo mount, Unit owner, List<Unit> targets)
+        internal PalletManifest(CarriedUnit mount, Unit owner, List<Unit> targets)
         {
             Mount = mount; Owner = owner; OwnerID = owner.persistentID; Targets = targets.ToArray();
             Coordinates = new GlobalPosition[Targets.Length];
@@ -177,7 +195,7 @@ namespace Apex6AmmoVisuals
                 float elevation = LaunchElevation * Mathf.Deg2Rad;
                 Vector3 direction = heading * Mathf.Cos(elevation) + Vector3.up * Mathf.Sin(elevation);
                 Quaternion rotation = Quaternion.LookRotation(direction, Vector3.up);
-                Vector3 inheritedVelocity = pallet.rb.velocity;
+                Vector3 inheritedVelocity = pallet.rb.linearVelocity;
                 // The pallet is descending, but its downward velocity must not
                 // cancel the drone's initial climb near the surface.
                 inheritedVelocity.y = Mathf.Max(inheritedVelocity.y, 0f);
@@ -198,15 +216,15 @@ namespace Apex6AmmoVisuals
         private void FixedUpdate()
         {
             if (pallet == null || !pallet.IsServer || pallet.disabled || !started) return;
-            // MountedCargo disables the Container while pushing it out of the ramp.
+            // Native cargo deployment owns the initial separation from the ramp.
             // Leave that phase under native control; stabilize only after separation.
             if (!pallet.enabled) return;
             if (!landed)
             {
                 var rb = pallet.rb;
-                Vector3 horizontal = new Vector3(rb.velocity.x, 0, rb.velocity.z);
+                Vector3 horizontal = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
                 rb.AddForce(-horizontal * 1.1f, ForceMode.Acceleration);
-                if (rb.velocity.y < -8f) rb.AddForce(Vector3.up * (-8f - rb.velocity.y) * 3f, ForceMode.Acceleration);
+                if (rb.linearVelocity.y < -8f) rb.AddForce(Vector3.up * (-8f - rb.linearVelocity.y) * 3f, ForceMode.Acceleration);
                 Vector3 heading = transform.forward;
                 if (manifest.Coordinates.Length > 0) heading = manifest.Coordinates[0].ToLocalPosition() - transform.position;
                 heading.y = 0;

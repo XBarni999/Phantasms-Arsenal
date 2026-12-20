@@ -77,7 +77,7 @@ namespace PhantasmsArsenal
             var offset = ___target.transform.position - missilePosition;
             if (offset.sqrMagnitude <= BurstFuseRadius * BurstFuseRadius &&
                 !Physics.Linecast(missilePosition, ___target.transform.position, PhysicsLayers.StaticsMask))
-                __instance.Detonate(-__instance.rb.velocity, false, false);
+                __instance.Detonate(-__instance.rb.linearVelocity, false, false);
         }
 
         private static void CapRange(Missile __instance, ref float __result, ref float noEscapeDistance)

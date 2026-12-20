@@ -27,7 +27,7 @@ namespace Apex6AmmoVisuals
                 prefix: new HarmonyMethod(typeof(Plugin), nameof(LimitApex8Speed)));
             PalletHooks.Install(harmony);
             // Also cover a launcher already loaded when the plugin is enabled.
-            foreach (var launcher in FindObjectsOfType<MissileLauncher>())
+            foreach (var launcher in FindObjectsByType<MissileLauncher>(FindObjectsSortMode.None))
             {
                 var unit = launcher.GetComponentInParent<GroundVehicle>();
                 if (!unit || unit.weaponStations == null) continue;
@@ -56,7 +56,7 @@ namespace Apex6AmmoVisuals
             if (__instance.speed <= Apex8SpeedLimit || !IsApex8(__instance.GetWeaponInfo())) return;
 
             var body = __instance.rb;
-            if (body) body.velocity = Vector3.ClampMagnitude(body.velocity, Apex8SpeedLimit);
+            if (body) body.linearVelocity = Vector3.ClampMagnitude(body.linearVelocity, Apex8SpeedLimit);
         }
 
         private static void DeployAirWings(Missile __instance)

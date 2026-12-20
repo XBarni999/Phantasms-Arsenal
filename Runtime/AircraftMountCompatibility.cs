@@ -41,8 +41,8 @@ namespace PhantasmsArsenal
                 "bomb_250_glide_single", "bomb_250_glide_internal"),
             new Rule("Apex6_SingleRail", null, "AGM1_*", "bomb_250_single", "bomb_250_single_kukri",
                 "bomb_250_glide_single", "bomb_350_glide_single"),
-            new Rule("Apex6_Pallet8Mount", null, "MunitionsSmallPallet2x4"),
-            new Rule("Apex8_Pallet4Mount", null, "MunitionsSmallPallet2x4"),
+            new Rule("Apex6_Pallet8Mount", null, "UnitCargo", "MunitionsSmallPallet2x4"),
+            new Rule("Apex8_Pallet4Mount", null, "UnitCargo", "MunitionsSmallPallet2x4"),
             new Rule("R460_Poseidon_Mount", "R460_Poseidon_Mount_Modded", "AGM_heavy_single",
                 "AGM_heavy_internal*", "CruiseMissile1_internal*", "AGM84H_Mount", "AShM1_single",
                 "agm_84h_k_slam_er_single_ext", "AGM_heavyx2", "AGM_heavy_double", "AGM_heavy_triple"),
@@ -173,11 +173,12 @@ namespace PhantasmsArsenal
             ApplyStation(__2, Encyclopedia.WeaponLookup);
         }
 
-        private static void FitAgniPoseidon(Aircraft __0, WeaponMount __1, GameObject __result)
+        private static void FitAgniPoseidon(Aircraft __0, NuclearOption.SavedMission.Loadout.Mount __1, GameObject __result)
         {
-            if (!__result || !__0 || !__0.definition || __0.definition.jsonKey != "1509_palafighter1" || !__1)
+            var mount = __1.WeaponMount;
+            if (!__result || !__0 || !__0.definition || __0.definition.jsonKey != "1509_palafighter1" || !mount)
                 return;
-            if (__1.jsonKey != "R460_Poseidon_Mount" && __1.jsonKey != "R460_Poseidon_Nuclear_Mount")
+            if (mount.jsonKey != "R460_Poseidon_Mount" && mount.jsonKey != "R460_Poseidon_Nuclear_Mount")
                 return;
 
             // The Agni places the attachment at the underside of its existing pylon.
@@ -187,7 +188,7 @@ namespace PhantasmsArsenal
 
         private static void ShowPoseidonDonorPylon(Hardpoint __instance, bool __0)
         {
-            var mount = __instance.GetMount();
+            var mount = __instance.GetMount().WeaponMount;
             if (!__0 || !mount || mount.jsonKey?.StartsWith("R460_Poseidon_", StringComparison.Ordinal) != true)
                 return;
             if (!(PylonOptions.GetValue(__instance) is Array options) || options.Length == 0) return;

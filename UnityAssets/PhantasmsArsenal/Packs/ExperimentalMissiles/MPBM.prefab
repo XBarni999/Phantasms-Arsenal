@@ -2361,9 +2361,9 @@ AudioSource:
   m_GameObject: {fileID: 2207962435317005933}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 24300000, guid: 8bb1026d7296f2447834281d0d402678,
+  OutputAudioMixerGroup: {fileID: 24300000, guid: 3cbbea33bdc37da40a7ef783addc01ba,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: eaf2dff26b6abd349926bbd00d570e1a, type: 3}
+  m_audioClip: {fileID: 8300000, guid: a5542e4e52a3ab3489786ebaa53a4768, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.5
   m_Pitch: 3
@@ -4740,7 +4740,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 1f4f0058c4aa9364f80d38ab20566f1e, type: 2}
+  - {fileID: 2100000, guid: 09b17d80dbc3d64478bde57b903ca25e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -7065,8 +7065,8 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 3a30a44315766044483ce4ced7954c71, type: 2}
-  - {fileID: 2100000, guid: aa8e4795ee2f0f048b2c90c9cb77ef25, type: 2}
+  - {fileID: 2100000, guid: fab718d93a206cc45805341a8170769e, type: 2}
+  - {fileID: 2100000, guid: 7e34af726c7aed54a8f35a8e4a8253eb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9527,8 +9527,8 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 3a30a44315766044483ce4ced7954c71, type: 2}
-  - {fileID: 2100000, guid: aa8e4795ee2f0f048b2c90c9cb77ef25, type: 2}
+  - {fileID: 2100000, guid: fab718d93a206cc45805341a8170769e, type: 2}
+  - {fileID: 2100000, guid: 7e34af726c7aed54a8f35a8e4a8253eb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9933,22 +9933,22 @@ MonoBehaviour:
   maxTurnRate: 19
   effectsTransform: {fileID: 394005693611771048}
   flightSound: {fileID: 8948704723858543945}
-  nearbyDetonationClip: {fileID: 8300000, guid: 25b56287a76afae44a3fec999037bb40,
+  nearbyDetonationClip: {fileID: 8300000, guid: 2dd3193de80c2cf4b84f6fb35efbd456,
     type: 3}
   basePitch: 0.75
   pitchRange: 0.5
   maxPitchSpeed: 800
   warhead:
     Armed: 1
-    airEffect: {fileID: 1709254077376921, guid: 2c01c19b60a36c74f9917e62068da7f8,
+    airEffect: {fileID: 1709254077376921, guid: b4bde65ead7ad21419b78181a07c2e01,
       type: 3}
-    armorEffect: {fileID: 1709254077376921, guid: 2c01c19b60a36c74f9917e62068da7f8,
+    armorEffect: {fileID: 1709254077376921, guid: b4bde65ead7ad21419b78181a07c2e01,
       type: 3}
-    terrainEffect: {fileID: 1709254077376921, guid: 355a8020da911864698d114471f152bc,
+    terrainEffect: {fileID: 1709254077376921, guid: aa5ee91011136a342807c94c7704de2e,
       type: 3}
-    waterSurfaceEffect: {fileID: 1709254077376921, guid: 23e63344e858cf64ba10d18dfd964b1e,
+    waterSurfaceEffect: {fileID: 1709254077376921, guid: 0db2d854f6c9c834b93410a68ee46072,
       type: 3}
-    underwaterEffect: {fileID: 1709254077376921, guid: 90638dc32384fcd47a99f2fef4511082,
+    underwaterEffect: {fileID: 1709254077376921, guid: 6a8369682eef17643bfc725ff68c0c5f,
       type: 3}
     fizzleEffect: {fileID: 0}
   blastYield: 1000
@@ -9971,9 +9971,9 @@ AudioSource:
   m_GameObject: {fileID: 8086889252513424775}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 24300044, guid: 8bb1026d7296f2447834281d0d402678,
+  OutputAudioMixerGroup: {fileID: 24300044, guid: 3cbbea33bdc37da40a7ef783addc01ba,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: 567f1abe56eeba54a8cc96c934bf0536, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 295f4716c1aaf374eb6e22a9e0566431, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.75
   m_Pitch: 1
@@ -10137,9 +10137,9 @@ AudioSource:
   m_GameObject: {fileID: 8086889252513424775}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 24300000, guid: 8bb1026d7296f2447834281d0d402678,
+  OutputAudioMixerGroup: {fileID: 24300000, guid: 3cbbea33bdc37da40a7ef783addc01ba,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: cb19db64d281c5c40beed666f1e13756, type: 3}
+  m_audioClip: {fileID: 8300000, guid: ce61260401213154e9eedf7352f9f39e, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0
   m_Pitch: 1
@@ -12765,9 +12765,9 @@ AudioSource:
   m_GameObject: {fileID: 8963565862406906631}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 24300000, guid: 8bb1026d7296f2447834281d0d402678,
+  OutputAudioMixerGroup: {fileID: 24300000, guid: 3cbbea33bdc37da40a7ef783addc01ba,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: eaf2dff26b6abd349926bbd00d570e1a, type: 3}
+  m_audioClip: {fileID: 8300000, guid: a5542e4e52a3ab3489786ebaa53a4768, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.75
   m_Pitch: 2

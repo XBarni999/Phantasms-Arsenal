@@ -525,7 +525,7 @@ namespace PhantasmsArsenal.ITGT
             var delta = mark.point - aircraft.GlobalPosition();
             var horizontal = new Vector3(delta.x, 0, delta.z);
             float distance = horizontal.magnitude;
-            var velocity = aircraft.rb.velocity;
+            var velocity = aircraft.rb.linearVelocity;
             var flatVelocity = new Vector3(velocity.x, 0, velocity.z);
             float closing = Vector3.Dot(flatVelocity, horizontal.normalized);
             float angle = flatVelocity.sqrMagnitude > 1 ? Vector3.SignedAngle(flatVelocity, horizontal, Vector3.up) : 0;
